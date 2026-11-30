@@ -27,4 +27,11 @@
         WHERE id = #{id}
     </select>
 
+    <select id="findBySeatId" resultType="com.readingroom.domain.ReadingRoom">
+        SELECT r.id, r.name, r.location, r.open_time, r.close_time, r.is_active AS active
+        FROM reading_room r
+        JOIN seat s ON s.room_id = r.id
+        WHERE s.id = #{seatId}
+    </select>
+
 </mapper>

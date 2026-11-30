@@ -12,6 +12,7 @@ import com.readingroom.domain.ReadingRoom;
 import com.readingroom.domain.Seat;
 import com.readingroom.domain.SeatUsage;
 import com.readingroom.dto.AssignResponse;
+import com.readingroom.dto.CurrentUsageResponse;
 import com.readingroom.exception.BusinessException;
 import com.readingroom.mapper.MemberMapper;
 import com.readingroom.mapper.RoomMapper;
@@ -84,5 +85,68 @@ public class UsageService {
         usageMapper.insert(usage);
 
         return new AssignResponse(usage.getId(), seat.getSeatNo(), endAt);
+    }
+
+    // 이용 중인 좌석이 없으면 null
+    public CurrentUsageResponse getCurrent(Long memberId) {
+        return usageMapper.findCurrentByMemberId(memberId);
+    }
+
+    @Transactional
+    public CurrentUsageResponse extend(Long memberId, Long usageId) {
+        SeatUsage usage = findMyUsageInUse(memberId, usageId);
+        LocalDateTime now = LocalDateTime.now().withNano(0);
+        LocalDateTime endAt = usage.getEndAt();
+
+        if (!now.isBefore(endAt)) {
+            throw new BusinessException(HttpStatus.CONFLICT, "USAGE_EXPIRED", "이용 시간이 끝나 연장할 수 없습니다.");
+        }
+        if (now.isBefore(endAt.minusMinutes(30))) {
+            throw new BusinessException(HttpStatus.CONFLICT, "EXTEND_NOT_YET", "연장은 종료 30분 전부터 가능합니다.");
+        }
+        if (usage.getExtendCount() >= 2) {
+            throw new BusinessException(HttpStatus.CONFLICT, "EXTEND_LIMIT", "연장은 최대 2회까지 가능합니다.");
+        }
+
+        // 연장 후에도 운영 종료 시각을 넘을 수 없다
+        ReadingRoom room = roomMapper.findBySeatId(usage.getSeatId());
+        LocalDateTime closeAt = usage.getStartAt().toLocalDate().atTime(room.getCloseTime());
+        if (!endAt.isBefore(closeAt)) {
+            throw new BusinessException(HttpStatus.CONFLICT, "EXTEND_CLOSE_TIME", "운영 종료 시각까지 이용 중이라 연장할 수 없습니다.");
+        }
+
+        LocalDateTime newEndAt = endAt.plusHours(2);
+        if (newEndAt.isAfter(closeAt)) {
+            newEndAt = closeAt;
+        }
+
+        usage.setEndAt(newEndAt);
+        usage.setExtendCount(usage.getExtendCount() + 1);
+        usageMapper.updateEndAt(usage);
+
+        return usageMapper.findCurrentByMemberId(memberId);
+    }
+
+    @Transactional
+    public void returnSeat(Long memberId, Long usageId) {
+        SeatUsage usage = findMyUsageInUse(memberId, usageId);
+
+        usage.setStatus("RETURNED");
+        usage.setReturnedAt(LocalDateTime.now().withNano(0));
+        usageMapper.updateToReturned(usage);
+    }
+
+    // 이용 기록을 잠그고, 내 기록이면서 이용 중인지 확인한다
+    private SeatUsage findMyUsageInUse(Long memberId, Long usageId) {
+        SeatUsage usage = usageMapper.findByIdForUpdate(usageId);
+
+        // 남의 기록이면 있다는 사실도 알리지 않도록 '없음'과 같은 응답을 준다
+        if (usage == null || !usage.getMemberId().equals(memberId)) {
+            throw new BusinessException(HttpStatus.NOT_FOUND, "USAGE_NOT_FOUND", "이용 기록을 찾을 수 없습니다.");
+        }
+        if (!"IN_USE".equals(usage.getStatus())) {
+            throw new BusinessException(HttpStatus.CONFLICT, "USAGE_ENDED", "이미 종료된 이용입니다.");
+        }
+        return usage;
     }
 }

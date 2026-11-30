@@ -23,4 +23,43 @@
         VALUES (#{seatId}, #{memberId}, #{startAt}, #{endAt}, #{status})
     </insert>
 
+    <!-- 내 현재 이용 (회원당 IN_USE는 최대 하나) -->
+    <select id="findCurrentByMemberId" resultType="com.readingroom.dto.CurrentUsageResponse">
+        SELECT u.id,
+               r.name AS room_name,
+               r.location AS room_location,
+               s.seat_no,
+               u.start_at,
+               u.end_at,
+               u.extend_count,
+               r.close_time
+        FROM seat_usage u
+        JOIN seat s ON s.id = u.seat_id
+        JOIN reading_room r ON r.id = s.room_id
+        WHERE u.member_id = #{memberId}
+          AND u.status = 'IN_USE'
+    </select>
+
+    <!-- 연장, 반납이 같은 이용 기록을 동시에 바꾸지 못하게 잠근다 -->
+    <select id="findByIdForUpdate" resultType="com.readingroom.domain.SeatUsage">
+        SELECT id, seat_id, member_id, start_at, end_at, returned_at, extend_count, status
+        FROM seat_usage
+        WHERE id = #{id}
+        FOR UPDATE
+    </select>
+
+    <update id="updateEndAt">
+        UPDATE seat_usage
+        SET end_at = #{endAt},
+            extend_count = #{extendCount}
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateToReturned">
+        UPDATE seat_usage
+        SET status = #{status},
+            returned_at = #{returnedAt}
+        WHERE id = #{id}
+    </update>
+
 </mapper>

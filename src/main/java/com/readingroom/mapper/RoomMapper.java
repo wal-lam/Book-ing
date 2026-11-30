@@ -13,4 +13,6 @@ public interface RoomMapper {
     List<RoomResponse> findAllWithSeatCount();
 
     ReadingRoom findById(Long id);
+
+    ReadingRoom findBySeatId(Long seatId);
 }

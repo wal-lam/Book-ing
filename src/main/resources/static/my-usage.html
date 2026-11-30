@@ -26,23 +26,23 @@
     <main class="container">
         <h1 class="page-title">내 이용 현황</h1>
 
-        <!-- 더미 데이터: 5단계에서 /api/usages/current 응답으로 채움 -->
-        <section class="usage-card" id="usage-card">
+        <!-- 불러오기 전에는 둘 다 숨겨 두고, my-usage.js가 결과에 따라 하나를 보여 준다 -->
+        <section class="usage-card" id="usage-card" hidden>
             <div class="usage-head">
-                <p class="usage-room" id="usage-room">제1열람실 · 중앙도서관 3층</p>
-                <h2 class="usage-seat" id="usage-seat">B-4 좌석</h2>
+                <p class="usage-room" id="usage-room"></p>
+                <h2 class="usage-seat" id="usage-seat"></h2>
             </div>
 
             <div class="usage-remain">
                 <p>남은 시간</p>
-                <strong id="usage-remain">01:24:30</strong>
+                <strong id="usage-remain">--:--:--</strong>
             </div>
 
             <dl class="usage-info">
-                <div><dt>시작 시각</dt><dd id="usage-start">13:00</dd></div>
-                <div><dt>종료 예정</dt><dd id="usage-end">15:00</dd></div>
-                <div><dt>연장 횟수</dt><dd id="usage-extend">0 / 2회</dd></div>
-                <div><dt>운영 종료</dt><dd id="usage-close">23:00</dd></div>
+                <div><dt>시작 시각</dt><dd id="usage-start"></dd></div>
+                <div><dt>종료 예정</dt><dd id="usage-end"></dd></div>
+                <div><dt>연장 횟수</dt><dd id="usage-extend"></dd></div>
+                <div><dt>운영 종료</dt><dd id="usage-close"></dd></div>
             </dl>
 
             <div class="usage-actions">
@@ -62,5 +62,6 @@
     </main>
     <script src="/js/common.js"></script>
     <script src="/js/header.js"></script>
+    <script src="/js/my-usage.js"></script>
 </body>
 </html>
