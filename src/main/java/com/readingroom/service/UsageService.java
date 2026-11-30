@@ -138,6 +138,22 @@ public class UsageService {
         usageMapper.updateToReturned(usage);
     }
 
+    // 관리자 강제 반납. 회원 본인 확인 없이 이용 중인지만 본다
+    @Transactional
+    public void forceReturn(Long usageId) {
+        SeatUsage usage = usageMapper.findByIdForUpdate(usageId);
+        if (usage == null) {
+            throw new BusinessException(HttpStatus.NOT_FOUND, "USAGE_NOT_FOUND", "이용 기록을 찾을 수 없습니다.");
+        }
+        if (!"IN_USE".equals(usage.getStatus())) {
+            throw new BusinessException(HttpStatus.CONFLICT, "USAGE_ENDED", "이미 종료된 이용입니다.");
+        }
+
+        usage.setStatus("FORCE_RETURNED");
+        usage.setReturnedAt(LocalDateTime.now().withNano(0));
+        usageMapper.updateToReturned(usage);
+    }
+
     public List<UsageHistoryResponse> getHistory(Long memberId) {
         return usageMapper.findHistoryByMemberId(memberId);
     }

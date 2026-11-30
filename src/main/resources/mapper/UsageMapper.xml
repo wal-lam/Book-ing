@@ -88,4 +88,21 @@
         ORDER BY u.start_at DESC, u.id DESC
     </select>
 
+    <!-- 관리자: 열람실에서 이용 중인 좌석과 이용자. 배치도와 같은 순서로 정렬 -->
+    <select id="findInUseByRoomId" resultType="com.readingroom.dto.InUseUsageResponse">
+        SELECT u.id,
+               s.seat_no,
+               m.name AS member_name,
+               m.login_id,
+               u.start_at,
+               u.end_at,
+               u.extend_count
+        FROM seat_usage u
+        JOIN seat s ON s.id = u.seat_id
+        JOIN member m ON m.id = u.member_id
+        WHERE s.room_id = #{roomId}
+          AND u.status = 'IN_USE'
+        ORDER BY s.pos_y, s.pos_x
+    </select>
+
 </mapper>

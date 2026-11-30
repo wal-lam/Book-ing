@@ -28,20 +28,16 @@
 
         <div class="admin-toolbar">
             <label class="form-label" for="room-select">열람실</label>
-            <select class="form-select" id="room-select">
-                <option value="1">제1열람실</option>
-                <option value="2">제2열람실</option>
-                <option value="3">노트북열람실 (운영 중지)</option>
-            </select>
-            <p class="seat-updated">10초마다 자동 갱신 · 마지막 갱신 <span id="updated-time">14:32:10</span></p>
+            <!-- 열람실 목록은 status.js가 /api/rooms 응답으로 채운다 -->
+            <select class="form-select" id="room-select"></select>
+            <p class="seat-updated">10초마다 자동 갱신 · 마지막 갱신 <span id="updated-time">-</span></p>
         </div>
 
-        <!-- 더미 데이터: 8단계에서 /api/admin/rooms/{roomId}/status 응답으로 채움 -->
         <ul class="stat-list">
-            <li><span>전체 좌석</span><strong id="stat-total">24</strong></li>
-            <li><span>사용 중</span><strong id="stat-in-use">8</strong></li>
-            <li><span>빈 자리</span><strong id="stat-available">14</strong></li>
-            <li><span>사용 중지</span><strong id="stat-inactive">2</strong></li>
+            <li><span>전체 좌석</span><strong id="stat-total">-</strong></li>
+            <li><span>사용 중</span><strong id="stat-in-use">-</strong></li>
+            <li><span>빈 자리</span><strong id="stat-available">-</strong></li>
+            <li><span>사용 중지</span><strong id="stat-inactive">-</strong></li>
         </ul>
 
         <ul class="seat-legend">
@@ -70,38 +66,25 @@
                         <th scope="col">관리</th>
                     </tr>
                 </thead>
-                <tbody id="usage-list">
-                    <tr>
-                        <td data-label="좌석">A-2</td>
-                        <td data-label="회원">김철수 (chulsoo)</td>
-                        <td data-label="시작">12:10</td>
-                        <td data-label="종료 예정">16:10</td>
-                        <td data-label="연장">0회</td>
-                        <td data-label="관리"><button class="btn btn-danger btn-small" type="button" data-usage-id="31">강제 반납</button></td>
-                    </tr>
-                    <tr>
-                        <td data-label="좌석">A-3</td>
-                        <td data-label="회원">이영희 (younghee)</td>
-                        <td data-label="시작">13:00</td>
-                        <td data-label="종료 예정">15:00</td>
-                        <td data-label="연장">0회</td>
-                        <td data-label="관리"><button class="btn btn-danger btn-small" type="button" data-usage-id="32">강제 반납</button></td>
-                    </tr>
-                    <tr>
-                        <td data-label="좌석">B-4</td>
-                        <td data-label="회원">홍길동 (gildong)</td>
-                        <td data-label="시작">13:00</td>
-                        <td data-label="종료 예정">15:00</td>
-                        <td data-label="연장">0회</td>
-                        <td data-label="관리"><button class="btn btn-danger btn-small" type="button" data-usage-id="33">강제 반납</button></td>
-                    </tr>
-                </tbody>
+                <tbody id="usage-list"></tbody>
             </table>
         </div>
+
+        <!-- 이용 중인 좌석 한 줄. status.js가 복제해서 채운다 -->
+        <template id="usage-template">
+            <tr>
+                <td data-label="좌석" class="usage-seat"></td>
+                <td data-label="회원" class="usage-member"></td>
+                <td data-label="시작" class="usage-start"></td>
+                <td data-label="종료 예정" class="usage-end"></td>
+                <td data-label="연장" class="usage-extend"></td>
+                <td data-label="관리"><button class="btn btn-danger btn-small" type="button">강제 반납</button></td>
+            </tr>
+        </template>
     </main>
 
-    <script src="/js/dummy-seats.js"></script>
     <script src="/js/common.js"></script>
     <script src="/js/header.js"></script>
+    <script src="/js/admin-status.js"></script>
 </body>
 </html>

@@ -7,6 +7,7 @@ import org.apache.ibatis.annotations.Mapper;
 
 import com.readingroom.domain.SeatUsage;
 import com.readingroom.dto.CurrentUsageResponse;
+import com.readingroom.dto.InUseUsageResponse;
 import com.readingroom.dto.UsageHistoryResponse;
 
 @Mapper
@@ -29,4 +30,6 @@ public interface UsageMapper {
     int updateExpiredToAutoReturned(LocalDateTime now);
 
     List<UsageHistoryResponse> findHistoryByMemberId(Long memberId);
+
+    List<InUseUsageResponse> findInUseByRoomId(Long roomId);
 }
