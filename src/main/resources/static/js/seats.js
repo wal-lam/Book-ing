@@ -53,6 +53,56 @@ function renderSeats(seats) {
     });
 }
 
+// 좌석 선택 팝업
+const assignDialog = document.getElementById('assign-dialog');
+const assignForm = document.getElementById('assign-form');
+let selectedSeatId = null;
+
+// 좌석 버튼은 10초마다 새로 그려지므로, 버튼마다가 아니라 배치도 한 곳에서 클릭을 받는다
+seatMap.addEventListener('click', (e) => {
+    const button = e.target.closest('.seat');
+    if (!button || button.disabled) {
+        return;
+    }
+    selectedSeatId = button.dataset.seatId;
+    document.getElementById('dialog-seat-no').textContent = button.textContent;
+    assignDialog.showModal();
+});
+
+document.getElementById('dialog-cancel').addEventListener('click', () => {
+    assignDialog.close();
+});
+
+assignForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const hours = assignForm.querySelector('input[name="hours"]:checked').value;
+    const submitBtn = assignForm.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+
+    const res = await fetch('/api/usages', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-XSRF-TOKEN': getCsrfToken()
+        },
+        body: JSON.stringify({ seatId: Number(selectedSeatId), hours: Number(hours) })
+    });
+
+    submitBtn.disabled = false;
+    assignDialog.close();
+
+    if (res.ok) {
+        const usage = await res.json();
+        alert(usage.seatNo + ' 좌석 이용을 시작했습니다. 종료 예정 ' + usage.endAt);
+    } else {
+        // 그사이 다른 사람이 먼저 앉은 경우 등
+        const error = await res.json().catch(() => ({}));
+        alert(error.message || '좌석을 배정하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+    }
+    loadSeatMap();
+});
+
 loadSeatMap();
 // 다른 사람의 배정, 반납이 보이도록 10초마다 다시 불러온다
 setInterval(loadSeatMap, 10000);

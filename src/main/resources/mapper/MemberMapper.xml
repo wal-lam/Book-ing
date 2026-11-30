@@ -21,5 +21,13 @@
         WHERE login_id = #{loginId}
     </select>
 
+    <!-- 좌석 배정 중 같은 회원의 다른 배정 요청이 끼어들지 못하게 회원 행을 잠근다 -->
+    <select id="findByIdForUpdate" resultType="com.readingroom.domain.Member">
+        SELECT id, login_id, name, role, suspended_until
+        FROM member
+        WHERE id = #{id}
+        FOR UPDATE
+    </select>
+
 </mapper>
 

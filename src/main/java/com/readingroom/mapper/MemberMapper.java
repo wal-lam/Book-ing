@@ -12,4 +12,6 @@ public interface MemberMapper {
     void insert(Member member);
 
     Member findByLoginId(String loginId);
+
+    Member findByIdForUpdate(Long id);
 }
