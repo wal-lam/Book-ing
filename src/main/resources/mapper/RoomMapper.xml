@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.readingroom.mapper.RoomMapper">
+
+    <!-- 열람실마다 전체 좌석 수와 빈 자리 수(사용 가능 + 이용 중 아님)를 함께 센다 -->
+    <select id="findAllWithSeatCount" resultType="com.readingroom.dto.RoomResponse">
+        SELECT r.id,
+               r.name,
+               r.location,
+               r.open_time,
+               r.close_time,
+               r.is_active AS active,
+               COUNT(s.id) AS total_seats,
+               COUNT(CASE WHEN s.is_active = TRUE AND u.id IS NULL THEN 1 END) AS available_seats
+        FROM reading_room r
+        LEFT JOIN seat s ON s.room_id = r.id
+        LEFT JOIN seat_usage u ON u.seat_id = s.id AND u.status = 'IN_USE'
+        GROUP BY r.id, r.name, r.location, r.open_time, r.close_time, r.is_active
+        ORDER BY r.id
+    </select>
+
+</mapper>

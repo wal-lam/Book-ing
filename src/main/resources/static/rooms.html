@@ -26,48 +26,28 @@
     <main class="container">
         <h1 class="page-title">열람실 목록</h1>
 
-        <!-- 더미 데이터: 3단계에서 /api/rooms 응답으로 채움 -->
-        <ul class="room-list" id="room-list">
-            <li>
-                <a class="room-card" href="/seats.html?roomId=1">
-                    <div class="room-card-head">
-                        <h2 class="room-name">제1열람실</h2>
-                    </div>
-                    <dl class="room-info">
-                        <div><dt>위치</dt><dd>중앙도서관 3층</dd></div>
-                        <div><dt>운영시간</dt><dd>06:00 ~ 23:00</dd></div>
-                    </dl>
-                    <p class="room-remain">잔여 <strong>24</strong> / 60석</p>
-                </a>
-            </li>
-            <li>
-                <a class="room-card" href="/seats.html?roomId=2">
-                    <div class="room-card-head">
-                        <h2 class="room-name">제2열람실</h2>
-                    </div>
-                    <dl class="room-info">
-                        <div><dt>위치</dt><dd>중앙도서관 4층</dd></div>
-                        <div><dt>운영시간</dt><dd>09:00 ~ 22:00</dd></div>
-                    </dl>
-                    <p class="room-remain">잔여 <strong>0</strong> / 40석</p>
-                </a>
-            </li>
-            <li>
-                <div class="room-card is-inactive">
-                    <div class="room-card-head">
-                        <h2 class="room-name">노트북열람실</h2>
-                        <span class="badge badge-danger">운영 중지</span>
-                    </div>
-                    <dl class="room-info">
-                        <div><dt>위치</dt><dd>중앙도서관 2층</dd></div>
-                        <div><dt>운영시간</dt><dd>09:00 ~ 21:00</dd></div>
-                    </dl>
-                    <p class="room-remain">잔여 <strong>-</strong> / 30석</p>
-                </div>
-            </li>
-        </ul>
+        <ul class="room-list" id="room-list"></ul>
     </main>
+
+    <!-- 열람실 카드 틀: rooms.js가 복제해서 값을 채운다 -->
+    <template id="room-template">
+        <li>
+            <a class="room-card">
+                <div class="room-card-head">
+                    <h2 class="room-name"></h2>
+                    <span class="badge badge-danger" hidden>운영 중지</span>
+                </div>
+                <dl class="room-info">
+                    <div><dt>위치</dt><dd class="room-location"></dd></div>
+                    <div><dt>운영시간</dt><dd class="room-time"></dd></div>
+                </dl>
+                <p class="room-remain">잔여 <strong></strong> / <span class="room-total"></span>석</p>
+            </a>
+        </li>
+    </template>
+
     <script src="/js/common.js"></script>
     <script src="/js/header.js"></script>
+    <script src="/js/rooms.js"></script>
 </body>
 </html>
