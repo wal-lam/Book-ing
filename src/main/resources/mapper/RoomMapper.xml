@@ -34,4 +34,19 @@
         WHERE s.id = #{seatId}
     </select>
 
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO reading_room (name, location, open_time, close_time, is_active)
+        VALUES (#{name}, #{location}, #{openTime}, #{closeTime}, #{active})
+    </insert>
+
+    <update id="update">
+        UPDATE reading_room
+        SET name = #{name},
+            location = #{location},
+            open_time = #{openTime},
+            close_time = #{closeTime},
+            is_active = #{active}
+        WHERE id = #{id}
+    </update>
+
 </mapper>

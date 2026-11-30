@@ -15,4 +15,8 @@ public interface RoomMapper {
     ReadingRoom findById(Long id);
 
     ReadingRoom findBySeatId(Long seatId);
+
+    void insert(ReadingRoom room);
+
+    void update(ReadingRoom room);
 }

@@ -1,6 +1,7 @@
 package com.readingroom.exception;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -23,5 +24,12 @@ public class GlobalExceptionHandler {
         String message = e.getBindingResult().getAllErrors().get(0).getDefaultMessage();
         return ResponseEntity.badRequest()
                 .body(new ErrorResponse("INVALID_INPUT", message));
+    }
+
+    // JSON 형식이 틀렸거나 값을 변환하지 못함 (예: 시각에 "25:00", 숫자 자리에 문자)
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ErrorResponse> handleNotReadable(HttpMessageNotReadableException e) {
+        return ResponseEntity.badRequest()
+                .body(new ErrorResponse("INVALID_INPUT", "입력값 형식이 올바르지 않습니다."));
     }
 }

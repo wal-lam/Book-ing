@@ -33,7 +33,6 @@
                 <button class="btn btn-primary btn-small" type="button" id="room-add-btn">열람실 등록</button>
             </div>
 
-            <!-- 더미 데이터: 9단계에서 API 응답으로 채움 -->
             <div class="table-wrap">
                 <table class="table">
                     <caption class="blind">열람실 목록</caption>
@@ -47,34 +46,21 @@
                             <th scope="col">관리</th>
                         </tr>
                     </thead>
-                    <tbody id="room-list">
-                        <tr>
-                            <td data-label="이름">제1열람실</td>
-                            <td data-label="위치">중앙도서관 3층</td>
-                            <td data-label="운영시간">06:00 ~ 23:00</td>
-                            <td data-label="좌석 수">60석</td>
-                            <td data-label="상태"><span class="badge">운영 중</span></td>
-                            <td data-label="관리"><button class="btn btn-outline btn-small" type="button" data-room-id="1">수정</button></td>
-                        </tr>
-                        <tr>
-                            <td data-label="이름">제2열람실</td>
-                            <td data-label="위치">중앙도서관 4층</td>
-                            <td data-label="운영시간">09:00 ~ 22:00</td>
-                            <td data-label="좌석 수">40석</td>
-                            <td data-label="상태"><span class="badge">운영 중</span></td>
-                            <td data-label="관리"><button class="btn btn-outline btn-small" type="button" data-room-id="2">수정</button></td>
-                        </tr>
-                        <tr>
-                            <td data-label="이름">노트북열람실</td>
-                            <td data-label="위치">중앙도서관 2층</td>
-                            <td data-label="운영시간">09:00 ~ 21:00</td>
-                            <td data-label="좌석 수">30석</td>
-                            <td data-label="상태"><span class="badge badge-danger">운영 중지</span></td>
-                            <td data-label="관리"><button class="btn btn-outline btn-small" type="button" data-room-id="3">수정</button></td>
-                        </tr>
-                    </tbody>
+                    <tbody id="room-list"></tbody>
                 </table>
             </div>
+
+            <!-- 열람실 한 줄. admin-rooms.js가 복제해서 채운다 -->
+            <template id="room-row-template">
+                <tr>
+                    <td data-label="이름" class="room-name"></td>
+                    <td data-label="위치" class="room-location"></td>
+                    <td data-label="운영시간" class="room-time"></td>
+                    <td data-label="좌석 수" class="room-seats"></td>
+                    <td data-label="상태"><span class="badge room-status"></span></td>
+                    <td data-label="관리"><button class="btn btn-outline btn-small" type="button">수정</button></td>
+                </tr>
+            </template>
         </section>
 
         <!-- 좌석 -->
@@ -220,5 +206,6 @@
     </dialog>
     <script src="/js/common.js"></script>
     <script src="/js/header.js"></script>
+    <script src="/js/admin-rooms.js"></script>
 </body>
 </html>
