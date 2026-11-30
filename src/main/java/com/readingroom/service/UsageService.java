@@ -2,6 +2,7 @@ package com.readingroom.service;
 
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -13,6 +14,7 @@ import com.readingroom.domain.Seat;
 import com.readingroom.domain.SeatUsage;
 import com.readingroom.dto.AssignResponse;
 import com.readingroom.dto.CurrentUsageResponse;
+import com.readingroom.dto.UsageHistoryResponse;
 import com.readingroom.exception.BusinessException;
 import com.readingroom.mapper.MemberMapper;
 import com.readingroom.mapper.RoomMapper;
@@ -134,6 +136,10 @@ public class UsageService {
         usage.setStatus("RETURNED");
         usage.setReturnedAt(LocalDateTime.now().withNano(0));
         usageMapper.updateToReturned(usage);
+    }
+
+    public List<UsageHistoryResponse> getHistory(Long memberId) {
+        return usageMapper.findHistoryByMemberId(memberId);
     }
 
     // 스케줄러가 호출. 처리한 건수를 돌려준다

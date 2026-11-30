@@ -71,4 +71,21 @@
           AND end_at &lt;= #{now}
     </update>
 
+    <!-- 내 이용 이력. 최근 이용이 위로 오도록 정렬 -->
+    <select id="findHistoryByMemberId" resultType="com.readingroom.dto.UsageHistoryResponse">
+        SELECT u.id,
+               r.name AS room_name,
+               s.seat_no,
+               u.start_at,
+               u.end_at,
+               u.returned_at,
+               u.extend_count,
+               u.status
+        FROM seat_usage u
+        JOIN seat s ON s.id = u.seat_id
+        JOIN reading_room r ON r.id = s.room_id
+        WHERE u.member_id = #{memberId}
+        ORDER BY u.start_at DESC, u.id DESC
+    </select>
+
 </mapper>

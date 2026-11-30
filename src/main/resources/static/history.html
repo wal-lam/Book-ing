@@ -26,8 +26,8 @@
     <main class="container">
         <h1 class="page-title">이용 이력</h1>
 
-        <!-- 더미 데이터: 7단계에서 /api/usages/history 응답으로 채움 -->
-        <div class="table-wrap" id="history-wrap">
+        <!-- 데이터를 불러온 뒤 history-wrap 또는 history-empty 중 하나를 보여 준다 -->
+        <div class="table-wrap" id="history-wrap" hidden>
             <table class="table">
                 <caption class="blind">좌석 이용 이력</caption>
                 <thead>
@@ -40,42 +40,21 @@
                         <th scope="col">상태</th>
                     </tr>
                 </thead>
-                <tbody id="history-list">
-                    <tr>
-                        <td data-label="이용일">2026-11-20</td>
-                        <td data-label="열람실">제1열람실</td>
-                        <td data-label="좌석">B-4</td>
-                        <td data-label="이용 시간">13:00 ~ 이용 중</td>
-                        <td data-label="연장">0회</td>
-                        <td data-label="상태"><span class="badge badge-primary">이용 중</span></td>
-                    </tr>
-                    <tr>
-                        <td data-label="이용일">2026-11-19</td>
-                        <td data-label="열람실">제1열람실</td>
-                        <td data-label="좌석">A-7</td>
-                        <td data-label="이용 시간">09:10 ~ 13:05</td>
-                        <td data-label="연장">1회</td>
-                        <td data-label="상태"><span class="badge">반납</span></td>
-                    </tr>
-                    <tr>
-                        <td data-label="이용일">2026-11-18</td>
-                        <td data-label="열람실">제2열람실</td>
-                        <td data-label="좌석">C-2</td>
-                        <td data-label="이용 시간">18:00 ~ 22:00</td>
-                        <td data-label="연장">0회</td>
-                        <td data-label="상태"><span class="badge">자동 반납</span></td>
-                    </tr>
-                    <tr>
-                        <td data-label="이용일">2026-11-17</td>
-                        <td data-label="열람실">제1열람실</td>
-                        <td data-label="좌석">A-1</td>
-                        <td data-label="이용 시간">14:00 ~ 15:20</td>
-                        <td data-label="연장">0회</td>
-                        <td data-label="상태"><span class="badge badge-danger">강제 반납</span></td>
-                    </tr>
-                </tbody>
+                <tbody id="history-list"></tbody>
             </table>
         </div>
+
+        <!-- 이력 한 줄. history.js가 복제해서 채운다 -->
+        <template id="history-template">
+            <tr>
+                <td data-label="이용일" class="history-date"></td>
+                <td data-label="열람실" class="history-room"></td>
+                <td data-label="좌석" class="history-seat"></td>
+                <td data-label="이용 시간" class="history-time"></td>
+                <td data-label="연장" class="history-extend"></td>
+                <td data-label="상태"><span class="badge history-status"></span></td>
+            </tr>
+        </template>
 
         <!-- 이력이 없을 때: history-wrap 대신 표시 -->
         <div class="empty-box" id="history-empty" hidden>
@@ -85,5 +64,6 @@
     </main>
     <script src="/js/common.js"></script>
     <script src="/js/header.js"></script>
+    <script src="/js/history.js"></script>
 </body>
 </html>

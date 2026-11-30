@@ -1,5 +1,7 @@
 package com.readingroom.controller;
 
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -14,6 +16,7 @@ import com.readingroom.dto.AssignRequest;
 import com.readingroom.dto.AssignResponse;
 import com.readingroom.dto.CurrentUsageResponse;
 import com.readingroom.dto.LoginMember;
+import com.readingroom.dto.UsageHistoryResponse;
 import com.readingroom.service.UsageService;
 
 import jakarta.validation.Valid;
@@ -41,6 +44,12 @@ public class UsageController {
             return ResponseEntity.noContent().build();
         }
         return ResponseEntity.ok(current);
+    }
+
+    // 이력이 없으면 빈 배열 []
+    @GetMapping("/history")
+    public List<UsageHistoryResponse> getHistory(@AuthenticationPrincipal LoginMember loginMember) {
+        return usageService.getHistory(loginMember.getId());
     }
 
     @PostMapping("/{id}/extend")

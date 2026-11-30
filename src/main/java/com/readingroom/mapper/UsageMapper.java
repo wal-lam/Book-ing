@@ -1,11 +1,13 @@
 package com.readingroom.mapper;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 import org.apache.ibatis.annotations.Mapper;
 
 import com.readingroom.domain.SeatUsage;
 import com.readingroom.dto.CurrentUsageResponse;
+import com.readingroom.dto.UsageHistoryResponse;
 
 @Mapper
 public interface UsageMapper {
@@ -25,4 +27,6 @@ public interface UsageMapper {
     void updateToReturned(SeatUsage usage);
 
     int updateExpiredToAutoReturned(LocalDateTime now);
+
+    List<UsageHistoryResponse> findHistoryByMemberId(Long memberId);
 }
