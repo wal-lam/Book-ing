@@ -28,10 +28,10 @@
 
         <div class="seat-page-head">
             <div>
-                <h1 class="page-title" id="room-name">제1열람실</h1>
-                <p class="seat-page-info" id="room-info">중앙도서관 3층 · 06:00 ~ 23:00</p>
+                <h1 class="page-title" id="room-name"></h1>
+                <p class="seat-page-info" id="room-info"></p>
             </div>
-            <p class="seat-updated">10초마다 자동 갱신 · 마지막 갱신 <span id="updated-time">14:32:10</span></p>
+            <p class="seat-updated">10초마다 자동 갱신 · 마지막 갱신 <span id="updated-time">-</span></p>
         </div>
 
         <ul class="seat-legend">
@@ -41,13 +41,10 @@
             <li><span class="seat seat-inactive"></span>사용 중지</li>
         </ul>
 
-        <!-- 더미 데이터: 3단계에서 /api/rooms/{roomId}/seats 응답으로 채움 -->
         <div class="seat-map-wrap">
             <div class="seat-map" id="seat-map" data-mode="user"></div>
         </div>
     </main>
-
-    <script src="/js/dummy-seats.js"></script>
 
     <!-- 좌석 선택 팝업: 확인하려면 dialog 태그에 open 속성을 잠시 추가 -->
     <dialog class="dialog" id="assign-dialog">
@@ -75,5 +72,6 @@
     </dialog>
     <script src="/js/common.js"></script>
     <script src="/js/header.js"></script>
+    <script src="/js/seats.js"></script>
 </body>
 </html>

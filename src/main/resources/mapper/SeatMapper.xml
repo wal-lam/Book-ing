@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.readingroom.mapper.SeatMapper">
+
+    <!-- 열람실의 좌석 목록. 이용 중인 좌석은 이용자 id를 함께 가져온다 (없으면 NULL) -->
+    <select id="findByRoomId" resultType="com.readingroom.dto.SeatResponse">
+        SELECT s.id,
+               s.seat_no,
+               s.pos_x,
+               s.pos_y,
+               s.is_active AS active,
+               u.member_id AS usage_member_id
+        FROM seat s
+        LEFT JOIN seat_usage u ON u.seat_id = s.id AND u.status = 'IN_USE'
+        WHERE s.room_id = #{roomId}
+        ORDER BY s.pos_y, s.pos_x
+    </select>
+
+</mapper>

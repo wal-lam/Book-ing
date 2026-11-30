@@ -21,4 +21,10 @@
         ORDER BY r.id
     </select>
 
+    <select id="findById" resultType="com.readingroom.domain.ReadingRoom">
+        SELECT id, name, location, open_time, close_time, is_active AS active
+        FROM reading_room
+        WHERE id = #{id}
+    </select>
+
 </mapper>
