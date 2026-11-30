@@ -136,6 +136,11 @@ public class UsageService {
         usageMapper.updateToReturned(usage);
     }
 
+    // 스케줄러가 호출. 처리한 건수를 돌려준다
+    public int autoReturnExpired() {
+        return usageMapper.updateExpiredToAutoReturned(LocalDateTime.now().withNano(0));
+    }
+
     // 이용 기록을 잠그고, 내 기록이면서 이용 중인지 확인한다
     private SeatUsage findMyUsageInUse(Long memberId, Long usageId) {
         SeatUsage usage = usageMapper.findByIdForUpdate(usageId);

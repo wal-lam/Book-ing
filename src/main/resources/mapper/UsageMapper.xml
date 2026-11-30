@@ -62,4 +62,13 @@
         WHERE id = #{id}
     </update>
 
+    <!-- 종료 시각이 지난 이용을 한 번에 자동 반납. 반납 시각은 실제 종료 시각(end_at)으로 기록한다 -->
+    <update id="updateExpiredToAutoReturned">
+        UPDATE seat_usage
+        SET status = 'AUTO_RETURNED',
+            returned_at = end_at
+        WHERE status = 'IN_USE'
+          AND end_at &lt;= #{now}
+    </update>
+
 </mapper>

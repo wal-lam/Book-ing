@@ -1,5 +1,7 @@
 package com.readingroom.mapper;
 
+import java.time.LocalDateTime;
+
 import org.apache.ibatis.annotations.Mapper;
 
 import com.readingroom.domain.SeatUsage;
@@ -21,4 +23,6 @@ public interface UsageMapper {
     void updateEndAt(SeatUsage usage);
 
     void updateToReturned(SeatUsage usage);
+
+    int updateExpiredToAutoReturned(LocalDateTime now);
 }
