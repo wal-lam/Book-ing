@@ -18,6 +18,52 @@
         ORDER BY s.pos_y, s.pos_x
     </select>
 
+    <!-- 관리자 좌석 관리: 열람실의 좌석 전체 (이용 정보 없이 좌석 자체 정보만) -->
+    <select id="findAllByRoomId" resultType="com.readingroom.domain.Seat">
+        SELECT id, room_id, seat_no, pos_x, pos_y, is_active AS active
+        FROM seat
+        WHERE room_id = #{roomId}
+        ORDER BY pos_y, pos_x
+    </select>
+
+    <!-- 같은 열람실에 같은 좌석 번호가 있는지. 수정할 때는 자기 자신(id)은 빼고 센다 -->
+    <select id="countSameSeatNo" resultType="int">
+        SELECT COUNT(*)
+        FROM seat
+        WHERE room_id = #{roomId}
+          AND seat_no = #{seatNo}
+          AND (#{id} IS NULL OR id &lt;&gt; #{id})
+    </select>
+
+    <!-- 같은 열람실의 같은 위치(열, 행)에 다른 좌석이 있는지 -->
+    <select id="countSamePosition" resultType="int">
+        SELECT COUNT(*)
+        FROM seat
+        WHERE room_id = #{roomId}
+          AND pos_x = #{posX}
+          AND pos_y = #{posY}
+          AND (#{id} IS NULL OR id &lt;&gt; #{id})
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO seat (room_id, seat_no, pos_x, pos_y, is_active)
+        VALUES (#{roomId}, #{seatNo}, #{posX}, #{posY}, #{active})
+    </insert>
+
+    <update id="update">
+        UPDATE seat
+        SET seat_no = #{seatNo},
+            pos_x = #{posX},
+            pos_y = #{posY}
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateActive">
+        UPDATE seat
+        SET is_active = #{active}
+        WHERE id = #{id}
+    </update>
+
     <!-- 잠그지 않는 일반 조회 (연장할 때 사용 중지 여부 확인용) -->
     <select id="findById" resultType="com.readingroom.domain.Seat">
         SELECT id, room_id, seat_no, pos_x, pos_y, is_active AS active

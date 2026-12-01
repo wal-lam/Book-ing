@@ -12,6 +12,18 @@ public interface SeatMapper {
 
     List<SeatResponse> findByRoomId(Long roomId);
 
+    List<Seat> findAllByRoomId(Long roomId);
+
+    int countSameSeatNo(Seat seat);
+
+    int countSamePosition(Seat seat);
+
+    void insert(Seat seat);
+
+    void update(Seat seat);
+
+    void updateActive(Seat seat);
+
     Seat findById(Long id);
 
     Seat findByIdForUpdate(Long id);
