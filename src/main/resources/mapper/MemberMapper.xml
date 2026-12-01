@@ -29,5 +29,26 @@
         FOR UPDATE
     </select>
 
+    <!-- 관리자 회원 목록. 비밀번호 컬럼은 가져오지 않는다 -->
+    <select id="findAll" resultType="com.readingroom.dto.MemberResponse">
+        SELECT id, login_id, name, email, role, suspended_until, created_at
+        FROM member
+        ORDER BY id DESC
+    </select>
+
+    <!-- 잠그지 않는 일반 조회 -->
+    <select id="findById" resultType="com.readingroom.domain.Member">
+        SELECT id, login_id, name, role, suspended_until
+        FROM member
+        WHERE id = #{id}
+    </select>
+
+    <!-- 정지 해제면 suspendedUntil이 null -> NULL로 저장된다 -->
+    <update id="updateSuspendedUntil">
+        UPDATE member
+        SET suspended_until = #{suspendedUntil}
+        WHERE id = #{id}
+    </update>
+
 </mapper>
 

@@ -26,7 +26,6 @@
     <main class="container">
         <h1 class="page-title">회원 관리</h1>
 
-        <!-- 더미 데이터: 10단계에서 /api/admin/members 응답으로 채움 -->
         <div class="table-wrap">
             <table class="table">
                 <caption class="blind">회원 목록</caption>
@@ -40,49 +39,28 @@
                         <th scope="col">관리</th>
                     </tr>
                 </thead>
-                <tbody id="member-list">
-                    <tr>
-                        <td data-label="아이디">admin</td>
-                        <td data-label="이름">관리자</td>
-                        <td data-label="이메일">admin@example.com</td>
-                        <td data-label="가입일">2026-11-01</td>
-                        <td data-label="상태"><span class="badge badge-primary">관리자</span></td>
-                        <td data-label="관리">-</td>
-                    </tr>
-                    <tr>
-                        <td data-label="아이디">gildong</td>
-                        <td data-label="이름">홍길동</td>
-                        <td data-label="이메일">gildong@example.com</td>
-                        <td data-label="가입일">2026-11-10</td>
-                        <td data-label="상태"><span class="badge">정상</span></td>
-                        <td data-label="관리"><button class="btn btn-danger btn-small" type="button" data-member-id="2">이용 정지</button></td>
-                    </tr>
-                    <tr>
-                        <td data-label="아이디">chulsoo</td>
-                        <td data-label="이름">김철수</td>
-                        <td data-label="이메일">chulsoo@example.com</td>
-                        <td data-label="가입일">2026-11-12</td>
-                        <td data-label="상태"><span class="badge badge-danger">정지 ~ 11-27</span></td>
-                        <td data-label="관리"><button class="btn btn-outline btn-small" type="button" data-member-id="3">정지 해제</button></td>
-                    </tr>
-                    <tr>
-                        <td data-label="아이디">younghee</td>
-                        <td data-label="이름">이영희</td>
-                        <td data-label="이메일">younghee@example.com</td>
-                        <td data-label="가입일">2026-11-15</td>
-                        <td data-label="상태"><span class="badge">정상</span></td>
-                        <td data-label="관리"><button class="btn btn-danger btn-small" type="button" data-member-id="4">이용 정지</button></td>
-                    </tr>
-                </tbody>
+                <tbody id="member-list"></tbody>
             </table>
         </div>
+
+        <!-- 회원 한 줄. admin-members.js가 복제해서 채운다 -->
+        <template id="member-template">
+            <tr>
+                <td data-label="아이디" class="member-login-id"></td>
+                <td data-label="이름" class="member-name"></td>
+                <td data-label="이메일" class="member-email"></td>
+                <td data-label="가입일" class="member-created"></td>
+                <td data-label="상태"><span class="badge member-status"></span></td>
+                <td data-label="관리" class="member-manage"></td>
+            </tr>
+        </template>
     </main>
 
     <!-- 이용 정지 팝업: 확인하려면 dialog 태그에 open 속성을 잠시 추가 -->
     <dialog class="dialog" id="suspend-dialog">
         <form id="suspend-form" method="dialog">
             <h2 class="dialog-title">이용 정지</h2>
-            <p class="dialog-desc"><span id="suspend-member">홍길동 (gildong)</span> 회원의 정지 기간을 선택하세요. 정지 기간에는 좌석을 배정받을 수 없습니다.</p>
+            <p class="dialog-desc"><span id="suspend-member"></span> 회원의 정지 기간을 선택하세요. 정지 기간에는 좌석 배정과 연장을 할 수 없습니다.</p>
 
             <fieldset class="option-group">
                 <legend class="blind">정지 기간</legend>
@@ -112,5 +90,6 @@
     </dialog>
     <script src="/js/common.js"></script>
     <script src="/js/header.js"></script>
+    <script src="/js/admin-members.js"></script>
 </body>
 </html>

@@ -1,10 +1,14 @@
 package com.readingroom.service;
 
+import java.time.LocalDateTime;
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.readingroom.domain.Member;
+import com.readingroom.dto.MemberResponse;
 import com.readingroom.dto.SignupRequest;
 import com.readingroom.exception.BusinessException;
 import com.readingroom.mapper.MemberMapper;
@@ -34,5 +38,37 @@ public class MemberService {
         member.setEmail(request.getEmail());
 
         memberMapper.insert(member);
+    }
+
+    public List<MemberResponse> getMembers() {
+        LocalDateTime now = LocalDateTime.now();
+        List<MemberResponse> members = memberMapper.findAll();
+        for (MemberResponse member : members) {
+            // 정지 기간이 지났으면 값이 남아 있어도 정지 아님
+            member.setSuspended(member.getSuspendedUntil() != null && member.getSuspendedUntil().isAfter(now));
+        }
+        return members;
+    }
+
+    // days가 0이면 정지 해제, 1/3/7/30이면 지금부터 그 기간만큼 정지
+    public void suspend(Long memberId, int days) {
+        if (days != 0 && days != 1 && days != 3 && days != 7 && days != 30) {
+            throw new BusinessException(HttpStatus.BAD_REQUEST, "INVALID_DAYS", "정지 기간은 1일, 3일, 7일, 30일 중에서 선택하세요.");
+        }
+
+        Member member = memberMapper.findById(memberId);
+        if (member == null) {
+            throw new BusinessException(HttpStatus.NOT_FOUND, "MEMBER_NOT_FOUND", "존재하지 않는 회원입니다.");
+        }
+        if ("ADMIN".equals(member.getRole())) {
+            throw new BusinessException(HttpStatus.BAD_REQUEST, "CANNOT_SUSPEND_ADMIN", "관리자는 이용 정지할 수 없습니다.");
+        }
+
+        if (days == 0) {
+            member.setSuspendedUntil(null);
+        } else {
+            member.setSuspendedUntil(LocalDateTime.now().withNano(0).plusDays(days));
+        }
+        memberMapper.updateSuspendedUntil(member);
     }
 }

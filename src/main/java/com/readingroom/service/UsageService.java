@@ -104,7 +104,11 @@ public class UsageService {
             throw new BusinessException(HttpStatus.CONFLICT, "USAGE_EXPIRED", "이용 시간이 끝나 연장할 수 없습니다.");
         }
 
-        // 이용 중에 관리자가 사용 중지했으면, 남은 시간까지만 쓰고 연장은 막는다
+        // 이용 중에 관리자가 이용 정지/사용 중지했으면, 남은 시간까지만 쓰고 연장은 막는다
+        Member member = memberMapper.findById(memberId);
+        if (member.getSuspendedUntil() != null && member.getSuspendedUntil().isAfter(now)) {
+            throw new BusinessException(HttpStatus.FORBIDDEN, "MEMBER_SUSPENDED", "이용 정지 중이라 연장할 수 없습니다.");
+        }
         ReadingRoom room = roomMapper.findBySeatId(usage.getSeatId());
         if (!room.isActive()) {
             throw new BusinessException(HttpStatus.CONFLICT, "ROOM_INACTIVE", "운영 중지된 열람실이라 연장할 수 없습니다.");
