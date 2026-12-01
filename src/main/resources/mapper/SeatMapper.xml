@@ -18,6 +18,13 @@
         ORDER BY s.pos_y, s.pos_x
     </select>
 
+    <!-- 잠그지 않는 일반 조회 (연장할 때 사용 중지 여부 확인용) -->
+    <select id="findById" resultType="com.readingroom.domain.Seat">
+        SELECT id, room_id, seat_no, pos_x, pos_y, is_active AS active
+        FROM seat
+        WHERE id = #{id}
+    </select>
+
     <!-- 같은 좌석에 대한 다른 배정 요청은 이 잠금이 풀릴 때까지 기다린다 -->
     <select id="findByIdForUpdate" resultType="com.readingroom.domain.Seat">
         SELECT id, room_id, seat_no, pos_x, pos_y, is_active AS active

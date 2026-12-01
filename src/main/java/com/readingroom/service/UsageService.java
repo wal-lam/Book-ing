@@ -103,6 +103,17 @@ public class UsageService {
         if (!now.isBefore(endAt)) {
             throw new BusinessException(HttpStatus.CONFLICT, "USAGE_EXPIRED", "이용 시간이 끝나 연장할 수 없습니다.");
         }
+
+        // 이용 중에 관리자가 사용 중지했으면, 남은 시간까지만 쓰고 연장은 막는다
+        ReadingRoom room = roomMapper.findBySeatId(usage.getSeatId());
+        if (!room.isActive()) {
+            throw new BusinessException(HttpStatus.CONFLICT, "ROOM_INACTIVE", "운영 중지된 열람실이라 연장할 수 없습니다.");
+        }
+        Seat seat = seatMapper.findById(usage.getSeatId());
+        if (!seat.isActive()) {
+            throw new BusinessException(HttpStatus.CONFLICT, "SEAT_INACTIVE", "사용 중지된 좌석이라 연장할 수 없습니다.");
+        }
+
         if (now.isBefore(endAt.minusMinutes(30))) {
             throw new BusinessException(HttpStatus.CONFLICT, "EXTEND_NOT_YET", "연장은 종료 30분 전부터 가능합니다.");
         }
@@ -111,7 +122,6 @@ public class UsageService {
         }
 
         // 연장 후에도 운영 종료 시각을 넘을 수 없다
-        ReadingRoom room = roomMapper.findBySeatId(usage.getSeatId());
         LocalDateTime closeAt = usage.getStartAt().toLocalDate().atTime(room.getCloseTime());
         if (!endAt.isBefore(closeAt)) {
             throw new BusinessException(HttpStatus.CONFLICT, "EXTEND_CLOSE_TIME", "운영 종료 시각까지 이용 중이라 연장할 수 없습니다.");

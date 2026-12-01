@@ -12,5 +12,7 @@ public interface SeatMapper {
 
     List<SeatResponse> findByRoomId(Long roomId);
 
+    Seat findById(Long id);
+
     Seat findByIdForUpdate(Long id);
 }
