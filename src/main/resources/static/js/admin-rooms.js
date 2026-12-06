@@ -27,9 +27,10 @@ async function loadRoomTable() {
         const badge = row.querySelector('.room-status');
         if (room.active) {
             badge.textContent = '운영 중';
+            badge.classList.add('badge-primary');
         } else {
             badge.textContent = '운영 중지';
-            badge.classList.add('badge-danger');
+            badge.classList.add('badge-locked');
         }
 
         row.querySelector('button').dataset.roomId = room.id;
@@ -175,13 +176,14 @@ function renderSeatTable() {
         const activeBtn = row.querySelector('[data-action="active"]');
         if (seat.active) {
             badge.textContent = '사용 가능';
+            badge.classList.add('badge-primary');
             activeBtn.textContent = '사용 중지';
             activeBtn.classList.add('btn-danger');
         } else {
             badge.textContent = '사용 중지';
             badge.classList.add('badge-danger');
             activeBtn.textContent = '사용 재개';
-            activeBtn.classList.add('btn-outline');
+            activeBtn.classList.add('btn-soft');
         }
 
         row.querySelectorAll('button').forEach((button) => {

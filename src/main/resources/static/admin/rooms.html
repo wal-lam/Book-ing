@@ -10,7 +10,7 @@
 <body>
     <header class="header is-admin">
         <div class="header-inner">
-            <a class="header-logo" href="/admin/status.html">Book-ing<span class="header-admin-mark">관리자</span></a>
+            <a class="header-logo" href="/admin/status.html">Book<span class="header-logo-dash">-</span>ing<span class="header-admin-mark">관리자</span></a>
             <nav class="header-nav" aria-label="관리자 메뉴">
                 <a href="/admin/status.html">실시간 현황</a>
                 <a href="/admin/rooms.html" aria-current="page">열람실·좌석 관리</a>
@@ -27,7 +27,7 @@
         <h1 class="page-title">열람실·좌석 관리</h1>
 
         <!-- 열람실 -->
-        <section class="admin-section">
+        <section class="admin-section admin-card card">
             <div class="section-head">
                 <h2 class="section-title">열람실</h2>
                 <button class="btn btn-primary btn-small" type="button" id="room-add-btn">열람실 등록</button>
@@ -43,7 +43,7 @@
                             <th scope="col">운영시간</th>
                             <th scope="col">좌석 수</th>
                             <th scope="col">상태</th>
-                            <th scope="col">관리</th>
+                            <th scope="col" class="is-right">관리</th>
                         </tr>
                     </thead>
                     <tbody id="room-list"></tbody>
@@ -53,18 +53,18 @@
             <!-- 열람실 한 줄. admin-rooms.js가 복제해서 채운다 -->
             <template id="room-row-template">
                 <tr>
-                    <td data-label="이름" class="room-name"></td>
+                    <td data-label="이름" class="room-name is-strong"></td>
                     <td data-label="위치" class="room-location"></td>
                     <td data-label="운영시간" class="room-time"></td>
                     <td data-label="좌석 수" class="room-seats"></td>
                     <td data-label="상태"><span class="badge room-status"></span></td>
-                    <td data-label="관리"><button class="btn btn-outline btn-small" type="button">수정</button></td>
+                    <td data-label="관리" class="is-right"><button class="btn btn-outline btn-small" type="button">수정</button></td>
                 </tr>
             </template>
         </section>
 
         <!-- 좌석 -->
-        <section class="admin-section">
+        <section class="admin-section admin-card card">
             <div class="section-head">
                 <h2 class="section-title">좌석</h2>
                 <button class="btn btn-primary btn-small" type="button" id="seat-add-btn">좌석 추가</button>
@@ -76,35 +76,40 @@
                 <select class="form-select" id="room-select"></select>
             </div>
 
+            <div class="admin-seat-layout">
             <!-- 배치 미리보기: 좌석 위치(열, 행)를 눈으로 확인하는 용도 -->
-            <div class="seat-map-wrap">
-                <div class="seat-map" id="seat-map" data-mode="admin"></div>
+            <div class="seat-preview">
+                <p class="seat-preview-label">배치 미리보기 · 열(X)과 행(Y) 위치 확인용</p>
+                <div class="seat-map-wrap">
+                    <div class="seat-map" id="seat-map" data-mode="admin"></div>
+                </div>
             </div>
 
-            <div class="table-wrap">
+            <div class="table-wrap seat-table-wrap">
                 <table class="table">
                     <caption class="blind">좌석 목록</caption>
                     <thead>
                         <tr>
                             <th scope="col">좌석 번호</th>
-                            <th scope="col">열 (X)</th>
-                            <th scope="col">행 (Y)</th>
+                            <th scope="col">X</th>
+                            <th scope="col">Y</th>
                             <th scope="col">상태</th>
-                            <th scope="col">관리</th>
+                            <th scope="col" class="is-right">관리</th>
                         </tr>
                     </thead>
                     <tbody id="seat-list"></tbody>
                 </table>
             </div>
+            </div>
 
             <!-- 좌석 한 줄. 버튼의 data-action으로 수정/사용 여부 변경을 구분한다 -->
             <template id="seat-row-template">
                 <tr>
-                    <td data-label="좌석 번호" class="seat-no"></td>
+                    <td data-label="좌석 번호" class="seat-no is-strong"></td>
                     <td data-label="열 (X)" class="seat-x"></td>
                     <td data-label="행 (Y)" class="seat-y"></td>
                     <td data-label="상태"><span class="badge seat-status"></span></td>
-                    <td data-label="관리">
+                    <td data-label="관리" class="is-right">
                         <div class="table-actions">
                             <button class="btn btn-outline btn-small" type="button" data-action="edit">수정</button>
                             <button class="btn btn-small" type="button" data-action="active"></button>

@@ -12,6 +12,8 @@ const STATUS_TEXT = {
 };
 const STATUS_CLASS = {
     IN_USE: 'badge-primary',
+    RETURNED: 'badge-info',
+    AUTO_RETURNED: 'badge-warning',
     FORCE_RETURNED: 'badge-danger'
 };
 
@@ -42,10 +44,10 @@ function createRow(usage) {
     // 이용 중이면 아직 반납 시각이 없다
     const endText = usage.returnedAt ? formatTime(usage.returnedAt) : '이용 중';
 
-    row.querySelector('.history-date').textContent = usage.startAt.slice(0, 10);
+    row.querySelector('.history-date').textContent = formatDate(usage.startAt);
     row.querySelector('.history-room').textContent = usage.roomName;
     row.querySelector('.history-seat').textContent = usage.seatNo;
-    row.querySelector('.history-time').textContent = formatTime(usage.startAt) + ' ~ ' + endText;
+    row.querySelector('.history-time').textContent = formatTime(usage.startAt) + ' – ' + endText;
     row.querySelector('.history-extend').textContent = usage.extendCount + '회';
 
     const badge = row.querySelector('.history-status');
@@ -54,6 +56,13 @@ function createRow(usage) {
         badge.classList.add(STATUS_CLASS[usage.status]);
     }
     return row;
+}
+
+// "2026-12-05T13:30:00" -> "12월 5일 (토)"
+function formatDate(dateTime) {
+    const date = new Date(dateTime);
+    const weekday = '일월화수목금토'[date.getDay()];
+    return (date.getMonth() + 1) + '월 ' + date.getDate() + '일 (' + weekday + ')';
 }
 
 // "2026-11-30T13:30:00" -> "13:30"

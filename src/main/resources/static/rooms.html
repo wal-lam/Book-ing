@@ -10,7 +10,7 @@
 <body>
     <header class="header">
         <div class="header-inner">
-            <a class="header-logo" href="/rooms.html">Book-ing</a>
+            <a class="header-logo" href="/rooms.html">Book<span class="header-logo-dash">-</span>ing</a>
             <nav class="header-nav" aria-label="주 메뉴">
                 <a href="/rooms.html" aria-current="page">열람실</a>
                 <a href="/my-usage.html">내 이용 현황</a>
@@ -25,6 +25,7 @@
 
     <main class="container">
         <h1 class="page-title">열람실 목록</h1>
+        <p class="page-desc">열람실을 고르면 좌석 배치도에서 빈 자리를 선택할 수 있어요.</p>
 
         <ul class="room-list" id="room-list"></ul>
     </main>
@@ -32,16 +33,18 @@
     <!-- 열람실 카드 틀: rooms.js가 복제해서 값을 채운다 -->
     <template id="room-template">
         <li>
-            <a class="room-card">
+            <a class="room-card card">
                 <div class="room-card-head">
-                    <h2 class="room-name"></h2>
-                    <span class="badge badge-danger" hidden>운영 중지</span>
+                    <span class="room-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6"/></svg>
+                    </span>
+                    <span class="badge room-status"></span>
                 </div>
-                <dl class="room-info">
-                    <div><dt>위치</dt><dd class="room-location"></dd></div>
-                    <div><dt>운영시간</dt><dd class="room-time"></dd></div>
-                </dl>
-                <p class="room-remain">잔여 <strong></strong> / <span class="room-total"></span>석</p>
+                <h2 class="room-name"></h2>
+                <p class="room-meta"><span class="room-location"></span> · <span class="room-time"></span></p>
+                <p class="room-remain">잔여 <strong></strong> <span class="room-total-text">/ <span class="room-total"></span>석</span></p>
+                <div class="room-bar" aria-hidden="true"><span></span></div>
+                <span class="room-action btn btn-primary"></span>
             </a>
         </li>
     </template>

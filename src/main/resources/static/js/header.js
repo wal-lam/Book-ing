@@ -10,7 +10,7 @@ async function loadHeader() {
     }
 
     const me = await res.json();
-    document.getElementById('header-name').textContent = me.name;
+    document.getElementById('header-name').textContent = me.name + ' 님';
 }
 
 document.getElementById('logout-btn').addEventListener('click', async () => {

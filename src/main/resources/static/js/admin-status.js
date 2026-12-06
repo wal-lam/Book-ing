@@ -69,11 +69,13 @@ function renderSeats(seats) {
 
 function renderUsages(usages) {
     usageList.replaceChildren();
+    document.getElementById('usage-count').textContent = usages.length;
 
     if (usages.length === 0) {
         const row = document.createElement('tr');
         const cell = document.createElement('td');
         cell.colSpan = 6;
+        cell.className = 'table-empty';
         cell.textContent = '이용 중인 좌석이 없습니다.';
         row.appendChild(cell);
         usageList.appendChild(row);
@@ -83,9 +85,22 @@ function renderUsages(usages) {
     usages.forEach((usage) => {
         const row = usageTemplate.content.cloneNode(true);
         row.querySelector('.usage-seat').textContent = usage.seatNo;
-        row.querySelector('.usage-member').textContent = usage.memberName + ' (' + usage.loginId + ')';
+        const member = row.querySelector('.usage-member');
+        const name = document.createElement('strong');
+        name.textContent = usage.memberName;
+        const loginId = document.createElement('span');
+        loginId.className = 'usage-login-id';
+        loginId.textContent = usage.loginId;
+        member.append(name, ' ', loginId);
+
         row.querySelector('.usage-start').textContent = formatTime(usage.startAt);
         row.querySelector('.usage-end').textContent = formatTime(usage.endAt);
+
+        // 종료 30분 안쪽이면 남은 분을 같이 보여 준다
+        const remainMin = Math.ceil((new Date(usage.endAt) - new Date()) / 60000);
+        if (remainMin > 0 && remainMin <= 30) {
+            row.querySelector('.usage-soon').textContent = remainMin + '분 남음';
+        }
         row.querySelector('.usage-extend').textContent = usage.extendCount + '회';
 
         const button = row.querySelector('button');

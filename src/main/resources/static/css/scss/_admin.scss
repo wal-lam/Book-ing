@@ -1,7 +1,26 @@
 @use 'tokens' as *;
 
+// 제목 + 오른쪽 도구(열람실 선택, 갱신 시각)
+.admin-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+
+    .page-title {
+        margin-bottom: 0;
+    }
+
+    .admin-toolbar {
+        margin-bottom: 0;
+    }
+}
+
 .admin-toolbar {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 12px;
     margin-bottom: 20px;
@@ -11,37 +30,111 @@
     }
 }
 
-// 좌석 수 요약
+// 좌석 수 요약: 파스텔 타일
 .stat-list {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 12px;
     margin-bottom: 20px;
 
     li {
-        padding: 16px 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 104px;
+        padding: 18px 22px;
         background: $color-surface;
-        border: 1px solid $color-border;
-        border-radius: 4px;
+        border: 1.5px solid $color-border;
+        border-radius: 26px;
     }
 
     span {
-        font-size: 13px;
-        color: $color-text-sub;
+        font-size: 14px;
+        font-weight: 700;
     }
 
     strong {
-        display: block;
-        font-size: 24px;
-        font-weight: 700;
+        font-size: 32px;
+        font-weight: 800;
+        line-height: 1;
         font-variant-numeric: tabular-nums;
+
+        span {
+            font-size: inherit;
+            font-weight: inherit;
+        }
+    }
+
+    small {
+        margin-left: 2px;
+        font-size: 15px;
+        font-weight: 500;
+    }
+
+    .stat-in-use {
+        color: $color-info-text;
+        background: $color-info-soft;
+        border-color: $color-info-soft;
+    }
+
+    .stat-available {
+        color: $color-primary-text;
+        background: #ddf1ea;
+        border-color: #ddf1ea;
+    }
+
+    .stat-inactive {
+        color: $color-danger-text;
+        background: $seat-inactive;
+        border-color: $seat-inactive-border;
+    }
+}
+
+// 흰 카드로 감싼 구역
+.admin-card {
+    margin-bottom: 24px;
+    padding: 22px 24px 24px;
+
+    // 카드 안의 표는 카드 테두리를 다시 그리지 않는다
+    .table-wrap {
+        padding: 0;
+        border: none;
+        box-shadow: none;
+    }
+}
+
+.admin-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+
+    .section-title {
+        margin: 0;
+    }
+
+    .seat-legend {
+        margin-bottom: 0;
     }
 }
 
 .section-title {
-    margin: 32px 0 12px;
-    font-size: 17px;
-    font-weight: 700;
+    margin: 32px 0 14px;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.section-sub {
+    font-size: 14px;
+    font-weight: 500;
+    color: $color-text-sub;
+}
+
+.section-count {
+    font-size: 15px;
+    color: $color-info-text;
 }
 
 // 구역 제목 + 오른쪽 버튼
@@ -50,43 +143,99 @@
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    margin: 32px 0 12px;
+    margin-bottom: 14px;
 
     .section-title {
         margin: 0;
     }
 }
 
-.admin-section:first-of-type .section-head {
-    margin-top: 0;
+// 배치 미리보기 + 좌석 표를 나란히. 좁으면 표가 아래로
+.admin-seat-layout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 20px;
 }
 
-// 배치 미리보기 바로 아래 표
-.seat-map-wrap + .table-wrap {
-    margin-top: 16px;
+.seat-preview {
+    flex: 999 1 520px;
+    min-width: 0;
+    padding: 18px;
+    background: $color-surface-sub;
+    border-radius: 22px;
+
+    .seat-map {
+        grid-auto-columns: 40px;
+        grid-auto-rows: 40px;
+    }
+
+    .seat {
+        border-radius: 12px;
+    }
+}
+
+.seat-preview-label {
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: $color-text-sub;
+}
+
+.admin-card .seat-table-wrap {
+    flex: 1 1 380px;
+    min-width: 0;
+    max-height: 460px;
+    overflow: auto;
+    border: 1px solid $color-line;
+    border-radius: 22px;
+
+    .table th {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        border-radius: 0;
+    }
+}
+
+// 표 셀 모양
+.table {
+    .is-strong {
+        font-weight: 800;
+    }
+
+    .is-right {
+        text-align: right;
+    }
+
+    .table-empty {
+        padding: 28px 20px;
+        text-align: center;
+        color: $color-text-sub;
+    }
+}
+
+.usage-login-id {
+    font-size: 13px;
+    color: $color-text-sub;
+}
+
+.usage-soon {
+    font-size: 13px;
+    font-weight: 700;
+    color: $color-warning-text;
 }
 
 // 표 안의 버튼 여러 개
 .table-actions {
-    display: flex;
+    display: inline-flex;
     gap: 6px;
-}
-
-// 입력칸 두 개를 한 줄에
-.form-row {
-    display: flex;
-    gap: 12px;
-
-    .form-group {
-        flex: 1;
-    }
 }
 
 .form-check {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-bottom: 20px;
+    margin-bottom: 4px;
     font-size: 14px;
 
     input {
@@ -97,11 +246,33 @@
 }
 
 @media (max-width: 768px) {
-    .admin-toolbar {
-        flex-wrap: wrap;
+    .admin-head {
+        align-items: flex-start;
+        flex-direction: column;
     }
 
     .stat-list {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+
+        li {
+            height: 92px;
+            padding: 14px 16px;
+            border-radius: $radius-tile;
+        }
+
+        strong {
+            font-size: 26px;
+        }
+    }
+
+    .admin-card {
+        padding: 18px 16px 20px;
+    }
+
+    .admin-card .seat-table-wrap {
+        max-height: none;
+        overflow: visible;
+        border: none;
     }
 }

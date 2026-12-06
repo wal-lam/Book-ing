@@ -10,7 +10,7 @@
 <body>
     <header class="header">
         <div class="header-inner">
-            <a class="header-logo" href="/rooms.html">Book-ing</a>
+            <a class="header-logo" href="/rooms.html">Book<span class="header-logo-dash">-</span>ing</a>
             <nav class="header-nav" aria-label="주 메뉴">
                 <a href="/rooms.html">열람실</a>
                 <a href="/my-usage.html">내 이용 현황</a>
@@ -25,6 +25,14 @@
 
     <main class="container">
         <h1 class="page-title">이용 이력</h1>
+        <p class="page-desc">최근 이용한 순서대로 보여 드려요.</p>
+
+        <ul class="status-legend">
+            <li class="badge badge-primary">이용 중</li>
+            <li class="badge badge-info">반납: 직접 반납</li>
+            <li class="badge badge-warning">자동 반납: 종료 시각이 지나 자동 처리</li>
+            <li class="badge badge-danger">강제 반납: 관리자가 처리</li>
+        </ul>
 
         <!-- 데이터를 불러온 뒤 history-wrap 또는 history-empty 중 하나를 보여 준다 -->
         <div class="table-wrap" id="history-wrap" hidden>
@@ -47,9 +55,9 @@
         <!-- 이력 한 줄. history.js가 복제해서 채운다 -->
         <template id="history-template">
             <tr>
-                <td data-label="이용일" class="history-date"></td>
+                <td data-label="이용일" class="history-date is-strong"></td>
                 <td data-label="열람실" class="history-room"></td>
-                <td data-label="좌석" class="history-seat"></td>
+                <td data-label="좌석" class="history-seat is-strong"></td>
                 <td data-label="이용 시간" class="history-time"></td>
                 <td data-label="연장" class="history-extend"></td>
                 <td data-label="상태"><span class="badge history-status"></span></td>

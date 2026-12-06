@@ -1,23 +1,58 @@
 // 기본
-$color-primary: #1f3a5f;
-$color-primary-dark: #152a45;
-$color-text: #222222;
-$color-text-sub: #666666;
-$color-border: #d0d4d9;
-$color-bg: #f4f5f7;
+$color-primary: #2f7d68;        // 강조 버튼, 활성 메뉴 (흰 글자 대비 4.9:1)
+$color-primary-dark: #24624f;
+$color-primary-soft: #e3f3ed;   // 아이콘 원, 활성 메뉴 바탕
+$color-primary-text: #1f5c4b;   // 연한 바탕 위 초록 글자
+$color-accent: #449a81;         // 게이지, 상태 점
+
+$color-navy: #34506f;           // 로고, 관리자 헤더
+$color-navy-dark: #26405c;
+
+$color-text: #26313d;
+$color-text-sub: #5e6976;
+$color-text-body: #4a5563;
+$color-border: #e2e6e9;         // 카드 테두리
+$color-line: #edf0f2;           // 표 안 구분선
+$color-control: #cbd2d9;        // 입력칸, 테두리 버튼
+$color-bg: #eef1f3;
 $color-surface: #ffffff;
-$color-danger: #b3261e;
-$color-disabled: #e4e6e9;
-$color-table-head: #e3e8ee;
+$color-surface-sub: #f5f7f8;    // 카드 안 정보 칸, 표 머리
+
+$color-danger: #a94d59;
+$color-danger-text: #8e3b47;
+$color-danger-soft: #f8e6e8;
+$color-danger-line: #d9a6ae;
+
+$color-info: #5a7fbf;
+$color-info-text: #2a4c80;
+$color-info-soft: #dde8f8;
+
+$color-warning: #b07d2e;
+$color-warning-text: #6e4b12;
+$color-warning-soft: #fcebd2;
+
+// 비활성(연장 불가, 운영 중지): 더스티 퍼플
+$color-locked: #dedae8;
+$color-locked-line: #c3bdd3;
+$color-locked-text: #474059;
+$color-locked-dot: #8a7fa8;
+
+// 모양
+$radius-card: 28px;
+$radius-tile: 24px;
+$radius-field: 16px;
+$radius-pill: 999px;
+$shadow-card: 0 4px 16px rgba(52, 80, 111, 0.07);
 
 // 좌석 상태
 $seat-available: #ffffff;
-$seat-available-border: #8a9099;
-$seat-in-use: #ececee;
-$seat-in-use-text: #b9bdc3;
-$seat-mine: #e4edfc;
-$seat-mine-border: #3b6fd8;
-$seat-mine-text: #2457c5;
-$seat-inactive: #ececee;
-$seat-inactive-line: #e3a29d;
-$seat-inactive-text: #d0605a;
+$seat-available-border: #8a96a3;
+$seat-in-use: #dce1e6;
+$seat-in-use-text: #525d6a;
+$seat-inactive: #fbedef;
+$seat-inactive-border: #c2717c;
+$seat-inactive-line: #d68e99;
+$seat-inactive-text: $color-danger-text;
+// 관리자 배치도의 사용 중
+$seat-admin-in-use: $color-info-soft;
+$seat-admin-in-use-border: #8fa9d6;

@@ -26,6 +26,7 @@
     <!-- 내 현재 이용 (회원당 IN_USE는 최대 하나) -->
     <select id="findCurrentByMemberId" resultType="com.readingroom.dto.CurrentUsageResponse">
         SELECT u.id,
+               r.id AS room_id,
                r.name AS room_name,
                r.location AS room_location,
                s.seat_no,

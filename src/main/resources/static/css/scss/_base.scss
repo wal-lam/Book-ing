@@ -22,6 +22,7 @@ body {
 .header {
     background: $color-surface;
     border-bottom: 1px solid $color-border;
+    border-radius: 0 0 $radius-card $radius-card;
 }
 
 .header-inner {
@@ -29,64 +30,102 @@ body {
     align-items: center;
     gap: 32px;
     max-width: 1080px;
-    height: 60px;
+    min-height: 68px;
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 12px 20px;
 }
 
 .header-logo {
-    font-size: 20px;
-    font-weight: 700;
-    color: $color-primary;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    color: $color-navy;
+}
+
+// 로고의 하이픈(-)만 초록색
+.header-logo-dash {
+    color: $color-accent;
 }
 
 .header-nav {
     display: flex;
-    gap: 24px;
+    flex-wrap: wrap;
+    gap: 4px;
 
     a {
+        display: flex;
+        align-items: center;
+        height: 44px;
+        padding: 0 18px;
         font-weight: 500;
-        color: $color-text-sub;
+        color: $color-text-body;
+        border-radius: $radius-pill;
 
         &:hover {
             color: $color-text;
+            background: $color-surface-sub;
         }
 
         &[aria-current] {
             font-weight: 700;
-            color: $color-primary;
+            color: $color-primary-text;
+            background: $color-primary-soft;
         }
     }
 }
 
 // 관리자 화면 헤더: 남색 바탕으로 사용자 화면과 구분
 .header.is-admin {
-    background: $color-primary;
-    border-bottom-color: $color-primary-dark;
-    color: #ffffff;
+    background: $color-navy;
+    border-bottom: none;
 
     .header-logo {
         color: #ffffff;
     }
 
-    .header-nav a {
-        color: #b8c4d4;
+    .header-logo-dash {
+        color: #9fd8c5;
+    }
 
-        &:hover,
-        &[aria-current] {
+    .header-nav a {
+        color: #d3dce6;
+
+        &:hover {
             color: #ffffff;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        &[aria-current] {
+            color: $color-navy;
+            background: #ffffff;
+        }
+    }
+
+    .header-user {
+        color: #ffffff;
+    }
+
+    .header-user .btn-outline {
+        color: #ffffff;
+        background: transparent;
+        border-color: #6f87a3;
+
+        &:hover {
+            border-color: #ffffff;
         }
     }
 }
 
 .header-admin-mark {
-    margin-left: 6px;
-    padding: 1px 6px;
+    padding: 2px 10px;
     font-size: 12px;
-    font-weight: 600;
-    vertical-align: middle;
-    border: 1px solid #ffffff;
-    border-radius: 2px;
+    font-weight: 700;
+    letter-spacing: 0;
+    background: #4a6688;
+    border-radius: $radius-pill;
 }
 
 .header-user {
@@ -95,19 +134,28 @@ body {
     gap: 12px;
     margin-left: auto;
     font-size: 14px;
+    font-weight: 500;
 }
 
 // 본문
 .container {
     max-width: 1080px;
     margin: 0 auto;
-    padding: 32px 20px;
+    padding: 36px 20px 48px;
 }
 
 .page-title {
     margin-bottom: 24px;
-    font-size: 22px;
-    font-weight: 700;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+// 제목 아래 한 줄 설명
+.page-desc {
+    margin: -18px 0 24px;
+    font-size: 15px;
+    color: $color-text-body;
 }
 
 // 로그인, 회원가입 화면
@@ -116,80 +164,119 @@ body {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    padding: 20px;
+    padding: 48px 16px;
 }
 
 .auth-box {
-    width: 400px;
-    padding: 40px 32px;
+    width: 100%;
+    max-width: 420px;
+    padding: 40px 36px 32px;
     background: $color-surface;
     border: 1px solid $color-border;
-    border-radius: 4px;
+    border-radius: 32px;
+    box-shadow: 0 8px 28px rgba(52, 80, 111, 0.08);
+
+    &.is-wide {
+        max-width: 560px;
+    }
+}
+
+.auth-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 16px;
+    color: $color-primary;
+    background: $color-primary-soft;
+    border-radius: $radius-pill;
 }
 
 .auth-title {
-    font-size: 26px;
-    font-weight: 700;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
     text-align: center;
-    color: $color-primary;
+    color: $color-navy;
 }
 
 .auth-desc {
     margin-top: 4px;
     margin-bottom: 32px;
-    font-size: 14px;
+    font-size: 15px;
     text-align: center;
-    color: $color-text-sub;
+    color: $color-text-body;
+}
+
+// 회원가입처럼 왼쪽 정렬하는 제목
+.auth-brand {
+    font-size: 15px;
+    font-weight: 800;
+    color: $color-navy;
+}
+
+.auth-title.is-left {
+    margin-top: 6px;
+    font-size: 28px;
+    text-align: left;
+    color: $color-text;
+}
+
+.auth-desc.is-left {
+    margin-bottom: 28px;
+    text-align: left;
 }
 
 .auth-link {
-    margin-top: 20px;
+    margin-top: 24px;
     font-size: 14px;
     text-align: center;
-    color: $color-text-sub;
+    color: $color-text-body;
 
     a {
+        font-weight: 700;
         color: $color-primary;
-        font-weight: 600;
-        text-decoration: underline;
+
+        &:hover {
+            color: $color-primary-text;
+            text-decoration: underline;
+        }
     }
 }
 
 @media (max-width: 768px) {
     .header-inner {
         flex-wrap: wrap;
-        gap: 0;
-        height: auto;
-        padding: 12px 16px 0;
+        gap: 8px 16px;
+        padding: 12px 16px;
     }
 
     // 모바일에서는 메뉴를 로고 아래 한 줄로 내림
     .header-nav {
         order: 3;
         width: 100%;
-        margin-top: 12px;
-        gap: 20px;
 
         a {
-            padding-bottom: 10px;
+            height: 40px;
+            padding: 0 14px;
         }
     }
 
     .container {
-        padding: 24px 16px;
+        padding: 24px 16px 40px;
     }
 
     .page-title {
-        font-size: 20px;
+        font-size: 24px;
     }
 
     .auth-page {
         align-items: flex-start;
-        padding-top: 60px;
+        padding-top: 40px;
     }
 
     .auth-box {
-        width: 100%;
-        padding: 32px 20px;
+        padding: 32px 22px 28px;
     }
 }

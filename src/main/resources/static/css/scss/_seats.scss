@@ -1,10 +1,16 @@
 @use 'tokens' as *;
 
 .back-link {
-    display: inline-block;
-    margin-bottom: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 36px;
+    margin-bottom: 16px;
+    padding: 0 14px 0 10px;
     font-size: 14px;
-    color: $color-text-sub;
+    color: #3e4955;
+    background: $color-surface;
+    border-radius: $radius-pill;
 
     &:hover {
         color: $color-text;
@@ -24,8 +30,12 @@
 }
 
 .seat-page-info {
-    font-size: 14px;
-    color: $color-text-sub;
+    font-size: 15px;
+    color: $color-text-body;
+
+    strong {
+        color: $color-primary-text;
+    }
 }
 
 .seat-updated {
@@ -33,23 +43,99 @@
     color: $color-text-sub;
 }
 
+// 배치도 카드 + 오른쪽 선택 패널. 좁으면 패널이 아래로 내려간다
+.seat-layout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.seat-map-card {
+    flex: 999 1 560px;
+    min-width: 0;
+    padding: 22px 28px 28px;
+}
+
+.seat-panel {
+    flex: 1 1 300px;
+    min-width: 0;
+    padding: 26px 24px 24px;
+}
+
+.seat-panel-empty {
+    padding: 12px 0 4px;
+    font-size: 14px;
+    color: $color-text-body;
+}
+
+.seat-panel-title {
+    margin-bottom: 6px;
+    font-size: 18px;
+    font-weight: 800;
+    color: $color-text;
+}
+
+.seat-panel-label {
+    font-size: 14px;
+    color: $color-text-sub;
+}
+
+.seat-panel-seat {
+    margin: 2px 0 20px;
+    font-size: 34px;
+    font-weight: 800;
+    color: $color-primary-text;
+}
+
+.seat-panel .option-group {
+    margin-bottom: 16px;
+}
+
+.seat-panel-end {
+    color: $color-primary;
+}
+
+.seat-panel-warn {
+    margin: 10px 4px 0;
+    font-size: 13px;
+    color: $color-warning-text;
+}
+
+.seat-panel .btn-block {
+    margin-top: 18px;
+}
+
+.seat-panel-error {
+    margin: 16px 0 0;
+}
+
+.seat-panel-note {
+    margin-top: 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: $color-text-sub;
+}
+
 // 범례
 .seat-legend {
     display: flex;
     flex-wrap: wrap;
-    gap: 16px;
-    margin-bottom: 16px;
-    font-size: 13px;
+    gap: 8px 20px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #3e4955;
 
     li {
         display: flex;
         align-items: center;
-        gap: 6px;
+        gap: 8px;
     }
 
     .seat {
         width: 18px;
         height: 18px;
+        border-radius: 6px;
         cursor: default;
     }
 }
@@ -57,17 +143,14 @@
 // 배치도: 좌석마다 grid-column(pos_x), grid-row(pos_y)를 지정
 .seat-map-wrap {
     overflow-x: auto;
-    padding: 24px;
-    background: $color-surface;
-    border: 1px solid $color-border;
-    border-radius: 4px;
+    padding-bottom: 4px;
 }
 
 .seat-map {
     display: grid;
-    grid-auto-columns: 56px;
-    grid-auto-rows: 56px;
-    gap: 8px;
+    grid-auto-columns: 46px;
+    grid-auto-rows: 46px;
+    gap: 6px;
     width: max-content;
     margin: 0 auto;
 }
@@ -77,19 +160,20 @@
     justify-content: center;
     align-items: center;
     font-size: 13px;
-    font-weight: 600;
-    border: 1px solid $color-border;
-    border-radius: 2px;
+    font-weight: 700;
+    border: 1.5px solid $color-border;
+    border-radius: 14px;
 }
 
 .seat-available {
     color: $color-text;
     background: $seat-available;
     border-color: $seat-available-border;
+    cursor: pointer;
 
     &:hover {
-        border-color: $color-primary;
-        box-shadow: inset 0 0 0 1px $color-primary;
+        border-color: $color-accent;
+        box-shadow: inset 0 0 0 1px $color-accent;
     }
 }
 
@@ -101,25 +185,49 @@
     cursor: not-allowed;
 }
 
+// 내가 쓰는 자리: 고른 자리(진한 초록)와 구분되게 연한 민트 + 굵은 테두리
 .seat-mine {
-    color: $seat-mine-text;
-    background: $seat-mine;
-    border: 2px solid $seat-mine-border;
+    color: $color-primary-text;
+    background: #ddf1ea;
+    border: 2px solid $color-accent;
     cursor: default;
 }
 
-// 사용 중지: 사용 중과 같은 바탕에 빨간 사선(/) 한 줄로 구분
+// 지금 고른 좌석
+.seat.is-selected {
+    color: #ffffff;
+    background: $color-primary;
+    border-color: $color-primary;
+    box-shadow: 0 0 0 3px #ddf1ea;
+}
+
+// 사용 중지: 연분홍 바탕에 붉은 사선(/) 한 줄
 .seat-inactive {
     color: $seat-inactive-text;
-    background: linear-gradient(
-        to top left,
-        $seat-inactive calc(50% - 0.75px),
-        $seat-inactive-line calc(50% - 0.75px),
-        $seat-inactive-line calc(50% + 0.75px),
-        $seat-inactive calc(50% + 0.75px)
-    );
-    border-color: $seat-inactive;
+    background:
+        linear-gradient(
+            to top right,
+            transparent calc(50% - 1px),
+            $seat-inactive-line calc(50% - 1px),
+            $seat-inactive-line calc(50% + 1px),
+            transparent calc(50% + 1px)
+        ),
+        $seat-inactive;
+    border-color: $seat-inactive-border;
     cursor: not-allowed;
+}
+
+// 관리자 배치도: 사용 중을 하늘색으로 강조
+.seat-map[data-mode='admin'] .seat-in-use,
+.seat-legend.is-admin .seat-in-use {
+    color: $color-info-text;
+    background: $seat-admin-in-use;
+    border-color: $seat-admin-in-use-border;
+    cursor: default;
+}
+
+.seat-map[data-mode='admin'] .seat {
+    cursor: default;
 }
 
 @media (max-width: 768px) {
@@ -129,17 +237,18 @@
         gap: 4px;
     }
 
-    .seat-map-wrap {
-        padding: 16px;
+    .seat-map-card {
+        padding: 18px 16px 20px;
     }
 
     .seat-map {
-        grid-auto-columns: 44px;
-        grid-auto-rows: 44px;
-        gap: 6px;
+        grid-auto-columns: 40px;
+        grid-auto-rows: 40px;
+        gap: 5px;
     }
 
     .seat {
         font-size: 12px;
+        border-radius: 12px;
     }
 }

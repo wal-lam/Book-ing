@@ -13,6 +13,8 @@ import lombok.Setter;
 @Setter
 public class CurrentUsageResponse {
     private Long id;
+    // 배치도 링크(seats.html?roomId=)에 쓴다
+    private Long roomId;
     private String roomName;
     private String roomLocation;
     private String seatNo;

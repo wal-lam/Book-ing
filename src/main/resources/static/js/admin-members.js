@@ -33,7 +33,7 @@ function createRow(member) {
     // 관리자는 정지할 수 없으므로 버튼 없이 '-'
     if (member.role === 'ADMIN') {
         badge.textContent = '관리자';
-        badge.classList.add('badge-primary');
+        badge.classList.add('badge-info');
         manage.textContent = '-';
         return row;
     }
@@ -47,9 +47,10 @@ function createRow(member) {
         badge.textContent = '정지 ~ ' + formatDateTime(member.suspendedUntil);
         badge.classList.add('badge-danger');
         button.textContent = '정지 해제';
-        button.classList.add('btn-outline');
+        button.classList.add('btn-soft');
     } else {
         badge.textContent = '정상';
+        badge.classList.add('badge-primary');
         button.textContent = '이용 정지';
         button.classList.add('btn-danger');
     }

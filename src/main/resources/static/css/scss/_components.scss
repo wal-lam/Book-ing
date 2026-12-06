@@ -1,19 +1,21 @@
 @use 'tokens' as *;
 
-// 버튼
+// 버튼: 모두 알약 모양. 둥근 모양은 누를 수 있는 것에만 쓴다
 .btn {
     display: inline-flex;
     justify-content: center;
     align-items: center;
-    height: 44px;
-    padding: 0 20px;
+    gap: 6px;
+    height: 48px;
+    padding: 0 22px;
     font-size: 15px;
-    font-weight: 600;
-    border: 1px solid transparent;
-    border-radius: 2px;
+    font-weight: 700;
+    white-space: nowrap;
+    border: 1.5px solid transparent;
+    border-radius: $radius-pill;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
 
     &:disabled {
-        opacity: 0.5;
         cursor: not-allowed;
     }
 }
@@ -25,79 +27,139 @@
     &:hover:not(:disabled) {
         background: $color-primary-dark;
     }
+
+    &:disabled {
+        color: $color-locked-text;
+        background: $color-locked;
+        border-color: $color-locked-line;
+    }
 }
 
 .btn-block {
     width: 100%;
+    height: 56px;
+    font-size: 16px;
+    font-weight: 800;
 }
 
 .btn-small {
-    height: 32px;
-    padding: 0 12px;
+    height: 38px;
+    padding: 0 16px;
     font-size: 13px;
 }
 
 .btn-outline {
-    color: $color-text;
+    color: #3e4955;
     background: $color-surface;
-    border-color: $color-border;
+    border-color: $color-control;
 
     &:hover:not(:disabled) {
         border-color: $color-text-sub;
     }
 }
 
+// 되돌릴 수 없는 동작(반납, 정지, 사용 중지)
 .btn-danger {
-    color: $color-danger;
+    color: $color-danger-text;
     background: $color-surface;
-    border-color: $color-danger;
+    border-color: $color-danger-line;
 
     &:hover:not(:disabled) {
-        color: #ffffff;
-        background: $color-danger;
+        background: $color-danger-soft;
+        border-color: $color-danger;
     }
+}
+
+// 확인 팝업의 최종 실행 버튼
+.btn-danger-solid {
+    color: #ffffff;
+    background: $color-danger;
+
+    &:hover:not(:disabled) {
+        background: $color-danger-text;
+    }
+}
+
+// 다시 켜기(사용 재개, 정지 해제)
+.btn-soft {
+    color: $color-primary-text;
+    background: $color-primary-soft;
+    border-color: $color-accent;
+
+    &:hover:not(:disabled) {
+        background: #d2ece3;
+    }
+}
+
+// 흰 카드
+.card {
+    background: $color-surface;
+    border: 1px solid $color-border;
+    border-radius: $radius-card;
+    box-shadow: $shadow-card;
 }
 
 // 팝업
 .dialog {
-    width: 360px;
+    width: 440px;
     max-width: calc(100% - 32px);
     margin: auto;
-    padding: 28px 24px;
-    border: 1px solid $color-border;
-    border-radius: 4px;
+    padding: 30px 28px 26px;
+    color: $color-text;
+    border: none;
+    border-radius: 32px;
 
     &::backdrop {
-        background: rgba(0, 0, 0, 0.4);
+        background: rgba(30, 40, 50, 0.5);
     }
 }
 
+.dialog-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 14px;
+    color: $color-danger;
+    background: $color-danger-soft;
+    border-radius: $radius-pill;
+}
+
 .dialog-title {
-    margin-bottom: 4px;
-    font-size: 18px;
-    font-weight: 700;
+    margin-bottom: 6px;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
 }
 
 .dialog-desc {
     margin-bottom: 20px;
-    font-size: 14px;
-    color: $color-text-sub;
+    font-size: 15px;
+    line-height: 1.6;
+    color: $color-text-body;
+
+    strong {
+        color: $color-text;
+    }
 }
 
 .dialog-actions {
     display: flex;
     gap: 8px;
+    margin-top: 22px;
 
     .btn {
         flex: 1;
+        height: 52px;
     }
 }
 
-// 라디오 버튼을 숨기고 버튼 모양으로 표시 (이용 시간, 정지 기간 선택)
+// 라디오 버튼을 숨기고 알약 버튼 모양으로 표시 (이용 시간, 정지 기간 선택)
 .option-group {
     display: flex;
     gap: 8px;
-    margin-bottom: 24px;
+    margin-bottom: 8px;
     border: none;
 
     label {
@@ -110,88 +172,220 @@
     }
 
     span {
-        display: block;
-        padding: 12px 0;
-        font-weight: 600;
-        text-align: center;
-        border: 1px solid $color-border;
-        border-radius: 2px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 50px;
+        font-weight: 700;
+        color: #3e4955;
+        background: $color-surface;
+        border: 1.5px solid $color-control;
+        border-radius: $radius-pill;
         cursor: pointer;
     }
 
     input:checked + span {
-        color: #ffffff;
-        background: $color-primary;
-        border-color: $color-primary;
+        color: $color-primary-text;
+        background: #ddf1ea;
+        border-color: $color-accent;
     }
 
     input:focus-visible + span {
         outline: 2px solid $color-primary;
         outline-offset: 2px;
     }
+
+    // 정지 기간처럼 위험한 선택
+    &.is-danger input:checked + span {
+        color: $color-danger-text;
+        background: $color-danger-soft;
+        border-color: $color-danger;
+    }
+}
+
+.option-label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+// 카드 안 회색 정보 칸 (dt 왼쪽, dd 오른쪽)
+.info-list {
+    padding: 6px 18px;
+    background: $color-surface-sub;
+    border-radius: 20px;
+
+    div {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 9px 0;
+        border-bottom: 1px solid $color-border;
+
+        &:last-child {
+            border-bottom: none;
+        }
+    }
+
+    dt {
+        font-size: 14px;
+        color: $color-text-sub;
+    }
+
+    dd {
+        font-size: 15px;
+        font-weight: 700;
+    }
+}
+
+.note {
+    margin-top: 12px;
+    padding: 12px 16px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: $color-text-body;
+    background: $color-surface-sub;
+    border-radius: 18px;
 }
 
 // 데이터가 없을 때 안내
 .empty-box {
-    padding: 60px 20px;
+    padding: 56px 20px;
     text-align: center;
     background: $color-surface;
     border: 1px solid $color-border;
-    border-radius: 4px;
+    border-radius: $radius-card;
+    box-shadow: $shadow-card;
 
     p {
         margin-bottom: 20px;
-        color: $color-text-sub;
+        color: $color-text-body;
     }
 }
 
-// 상태 표시 라벨
+// 상태 표시: 모양은 점 + 글자 (버튼과 헷갈리지 않게 테두리 없음)
 .badge {
-    display: inline-block;
-    padding: 2px 8px;
-    font-size: 12px;
-    font-weight: 600;
-    border: 1px solid $color-border;
-    border-radius: 2px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
     color: $color-text-sub;
-    background: $color-bg;
-}
 
-.badge-danger {
-    color: $color-danger;
-    border-color: $color-danger;
-    background: $color-surface;
+    &::before {
+        content: '';
+        flex-shrink: 0;
+        width: 8px;
+        height: 8px;
+        background: #a3adb8;
+        border-radius: $radius-pill;
+    }
 }
 
 .badge-primary {
-    color: #ffffff;
-    border-color: $color-primary;
-    background: $color-primary;
+    color: $color-primary-text;
+
+    &::before {
+        background: $color-accent;
+    }
+}
+
+.badge-info {
+    color: $color-info-text;
+
+    &::before {
+        background: $color-info;
+    }
+}
+
+.badge-warning {
+    color: $color-warning-text;
+
+    &::before {
+        background: $color-warning;
+    }
+}
+
+.badge-danger {
+    color: $color-danger-text;
+
+    &::before {
+        background: $color-danger;
+    }
+}
+
+.badge-locked {
+    color: $color-locked-text;
+
+    &::before {
+        background: $color-locked-dot;
+    }
+}
+
+// 상태 설명(범례)
+.status-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    color: #3e4955;
+
+    .badge {
+        font-weight: 500;
+        color: #3e4955;
+    }
 }
 
 // 표
 .table-wrap {
+    overflow-x: auto;
+    padding: 8px;
     background: $color-surface;
     border: 1px solid $color-border;
-    border-radius: 4px;
+    border-radius: $radius-card;
+    box-shadow: $shadow-card;
 }
 
 .table {
     width: 100%;
-    font-size: 14px;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 15px;
 
     th,
     td {
-        padding: 12px 16px;
+        padding: 14px 12px;
         text-align: left;
-        border-bottom: 1px solid $color-border;
+        border-bottom: 1px solid $color-line;
+    }
+
+    th:first-child,
+    td:first-child {
+        padding-left: 20px;
+    }
+
+    th:last-child,
+    td:last-child {
+        padding-right: 20px;
     }
 
     th {
-        font-weight: 600;
-        color: $color-text;
-        background: $color-table-head;
-        border-bottom-color: $color-text-sub;
+        font-size: 13px;
+        font-weight: 500;
+        color: $color-text-sub;
+        background: $color-surface-sub;
+        border-bottom: none;
+
+        &:first-child {
+            border-radius: 20px 0 0 20px;
+        }
+
+        &:last-child {
+            border-radius: 0 20px 20px 0;
+        }
     }
 
     tbody tr:last-child td {
@@ -202,8 +396,11 @@
 // 모바일: 표의 각 행을 카드처럼 세로로 펼침
 @media (max-width: 768px) {
     .table-wrap {
+        overflow: visible;
+        padding: 0;
         border: none;
         background: none;
+        box-shadow: none;
     }
 
     .table {
@@ -214,21 +411,24 @@
         tr {
             display: block;
             margin-bottom: 12px;
-            padding: 8px 16px;
+            padding: 8px 20px;
             background: $color-surface;
             border: 1px solid $color-border;
-            border-radius: 4px;
+            border-radius: $radius-tile;
         }
 
         // 칸 사이 구분선을 아래쪽 대신 위쪽에 그리고, 첫 칸만 뺌
-        td {
+        td,
+        td:first-child,
+        td:last-child {
             display: flex;
             justify-content: space-between;
+            align-items: center;
             gap: 16px;
-            padding: 8px 0;
+            padding: 10px 0;
             text-align: right;
             border-bottom: none;
-            border-top: 1px solid $color-border;
+            border-top: 1px solid $color-line;
         }
 
         td:first-child {
@@ -238,7 +438,8 @@
         // data-label 속성 값을 항목 이름으로 표시
         td::before {
             content: attr(data-label);
-            font-weight: 600;
+            font-size: 14px;
+            font-weight: 500;
             color: $color-text-sub;
             text-align: left;
         }
@@ -247,40 +448,56 @@
 
 // 입력 폼
 .form-group {
-    margin-bottom: 16px;
+    margin-bottom: 18px;
+}
+
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 14px;
+
+    .form-group {
+        flex: 1 1 200px;
+    }
 }
 
 .form-label {
     display: block;
     margin-bottom: 6px;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .form-input {
     width: 100%;
-    height: 44px;
-    padding: 0 12px;
+    height: 52px;
+    padding: 0 18px;
     background: $color-surface;
-    border: 1px solid $color-border;
-    border-radius: 2px;
+    border: 1.5px solid $color-control;
+    border-radius: $radius-field;
 
     &:focus {
         outline: none;
-        border-color: $color-primary;
+        border-color: $color-accent;
+        box-shadow: 0 0 0 4px #ddf1ea;
+    }
+
+    &[aria-invalid='true'] {
+        border-color: #c2717c;
     }
 }
 
 .form-select {
-    height: 40px;
-    padding: 0 36px 0 12px;
+    height: 44px;
+    min-width: 170px;
+    padding: 0 36px 0 16px;
     background: $color-surface;
-    border: 1px solid $color-border;
-    border-radius: 2px;
+    border: 1.5px solid $color-control;
+    border-radius: $radius-pill;
 
     &:focus {
         outline: none;
-        border-color: $color-primary;
+        border-color: $color-accent;
     }
 }
 
@@ -291,9 +508,19 @@
 }
 
 .form-error {
-    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 18px;
+    padding: 10px 14px;
     font-size: 14px;
-    color: $color-danger;
+    color: $color-danger-text;
+    background: $color-danger-soft;
+    border-radius: 14px;
+
+    &[hidden] {
+        display: none;
+    }
 }
 
 :focus-visible {

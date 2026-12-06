@@ -10,7 +10,7 @@
 <body>
     <header class="header">
         <div class="header-inner">
-            <a class="header-logo" href="/rooms.html">Book-ing</a>
+            <a class="header-logo" href="/rooms.html">Book<span class="header-logo-dash">-</span>ing</a>
             <nav class="header-nav" aria-label="주 메뉴">
                 <a href="/rooms.html" aria-current="true">열람실</a>
                 <a href="/my-usage.html">내 이용 현황</a>
@@ -24,52 +24,73 @@
     </header>
 
     <main class="container">
-        <a class="back-link" href="/rooms.html">&lt; 열람실 목록</a>
+        <a class="back-link" href="/rooms.html">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+            열람실 목록
+        </a>
 
         <div class="seat-page-head">
             <div>
                 <h1 class="page-title" id="room-name"></h1>
-                <p class="seat-page-info" id="room-info"></p>
+                <p class="seat-page-info"><span id="room-info"></span> · 잔여 <strong id="room-remain">-</strong>석</p>
             </div>
             <p class="seat-updated">10초마다 자동 갱신 · 마지막 갱신 <span id="updated-time">-</span></p>
         </div>
 
-        <ul class="seat-legend">
-            <li><span class="seat seat-available"></span>빈 자리</li>
-            <li><span class="seat seat-in-use"></span>사용 중</li>
-            <li><span class="seat seat-mine"></span>내 자리</li>
-            <li><span class="seat seat-inactive"></span>사용 중지</li>
-        </ul>
+        <div class="seat-layout">
+            <section class="seat-map-card card" aria-label="좌석 배치도">
+                <ul class="seat-legend">
+                    <li><span class="seat seat-available"></span>빈 자리</li>
+                    <li><span class="seat seat-in-use"></span>사용 중</li>
+                    <li><span class="seat is-selected"></span>선택한 자리</li>
+                    <li><span class="seat seat-mine"></span>내 자리</li>
+                    <li><span class="seat seat-inactive"></span>사용 중지</li>
+                </ul>
+                <div class="seat-map-wrap">
+                    <div class="seat-map" id="seat-map" data-mode="user"></div>
+                </div>
+            </section>
 
-        <div class="seat-map-wrap">
-            <div class="seat-map" id="seat-map" data-mode="user"></div>
+            <!-- 좌석 선택 패널: 빈 자리를 누르면 seats.js가 채운다 -->
+            <aside class="seat-panel card" aria-live="polite">
+                <div class="seat-panel-empty" id="panel-empty">
+                    <p class="seat-panel-title">좌석을 선택하세요</p>
+                    <p>배치도에서 빈 자리를 누르면 여기에서 이용 시간을 고를 수 있어요.</p>
+                </div>
+
+                <form id="assign-form" hidden>
+                    <p class="seat-panel-label">선택한 좌석</p>
+                    <p class="seat-panel-seat" id="panel-seat-no"></p>
+
+                    <fieldset class="option-group">
+                        <legend class="option-label">이용 시간</legend>
+                        <label>
+                            <input type="radio" name="hours" value="2" checked>
+                            <span>2시간</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="hours" value="4">
+                            <span>4시간</span>
+                        </label>
+                    </fieldset>
+
+                    <dl class="info-list">
+                        <div><dt>시작</dt><dd id="panel-start"></dd></div>
+                        <div><dt>종료</dt><dd class="seat-panel-end" id="panel-end"></dd></div>
+                    </dl>
+                    <p class="seat-panel-warn" id="panel-capped" hidden>운영 종료 시각을 넘을 수 없어 <span id="panel-close"></span>에 끝나요.</p>
+
+                    <button class="btn btn-primary btn-block" type="submit" id="assign-btn"></button>
+                </form>
+
+                <!-- 선택이 풀려 폼이 숨겨져도 보이도록 폼 밖에 둔다 -->
+                <p class="form-error seat-panel-error" id="assign-error" role="alert" hidden></p>
+
+                <p class="seat-panel-note">한 번에 한 좌석만 이용할 수 있어요. 종료 30분 전부터 2시간씩 최대 2회 연장할 수 있어요.</p>
+            </aside>
         </div>
     </main>
 
-    <!-- 좌석 선택 팝업: 빈 자리를 누르면 seats.js가 연다 -->
-    <dialog class="dialog" id="assign-dialog">
-        <form id="assign-form" method="dialog">
-            <h2 class="dialog-title"><span id="dialog-seat-no"></span> 좌석</h2>
-            <p class="dialog-desc">이용 시간을 선택하세요. 운영 종료 시각을 넘으면 종료 시각까지만 이용할 수 있습니다.</p>
-
-            <fieldset class="option-group">
-                <legend class="blind">이용 시간</legend>
-                <label>
-                    <input type="radio" name="hours" value="2" checked>
-                    <span>2시간</span>
-                </label>
-                <label>
-                    <input type="radio" name="hours" value="4">
-                    <span>4시간</span>
-                </label>
-            </fieldset>
-
-            <div class="dialog-actions">
-                <button class="btn btn-outline" type="button" id="dialog-cancel">취소</button>
-                <button class="btn btn-primary" type="submit">이용 시작</button>
-            </div>
-        </form>
-    </dialog>
     <script src="/js/common.js"></script>
     <script src="/js/header.js"></script>
     <script src="/js/seats.js"></script>

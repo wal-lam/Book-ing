@@ -10,7 +10,7 @@
 <body>
     <header class="header is-admin">
         <div class="header-inner">
-            <a class="header-logo" href="/admin/status.html">Book-ing<span class="header-admin-mark">관리자</span></a>
+            <a class="header-logo" href="/admin/status.html">Book<span class="header-logo-dash">-</span>ing<span class="header-admin-mark">관리자</span></a>
             <nav class="header-nav" aria-label="관리자 메뉴">
                 <a href="/admin/status.html" aria-current="page">실시간 현황</a>
                 <a href="/admin/rooms.html">열람실·좌석 관리</a>
@@ -24,35 +24,39 @@
     </header>
 
     <main class="container">
-        <h1 class="page-title">실시간 현황</h1>
-
-        <div class="admin-toolbar">
-            <label class="form-label" for="room-select">열람실</label>
-            <!-- 열람실 목록은 status.js가 /api/rooms 응답으로 채운다 -->
-            <select class="form-select" id="room-select"></select>
-            <p class="seat-updated">10초마다 자동 갱신 · 마지막 갱신 <span id="updated-time">-</span></p>
+        <div class="admin-head">
+            <h1 class="page-title">실시간 현황</h1>
+            <div class="admin-toolbar">
+                <label class="form-label" for="room-select">열람실</label>
+                <!-- 열람실 목록은 admin-status.js가 /api/rooms 응답으로 채운다 -->
+                <select class="form-select" id="room-select"></select>
+                <p class="seat-updated">10초마다 갱신 · <span id="updated-time">-</span></p>
+            </div>
         </div>
 
         <ul class="stat-list">
-            <li><span>전체 좌석</span><strong id="stat-total">-</strong></li>
-            <li><span>사용 중</span><strong id="stat-in-use">-</strong></li>
-            <li><span>빈 자리</span><strong id="stat-available">-</strong></li>
-            <li><span>사용 중지</span><strong id="stat-inactive">-</strong></li>
+            <li class="stat-total"><span>전체 좌석</span><strong><span id="stat-total">-</span><small>석</small></strong></li>
+            <li class="stat-in-use"><span>사용 중</span><strong><span id="stat-in-use">-</span><small>석</small></strong></li>
+            <li class="stat-available"><span>빈 자리</span><strong><span id="stat-available">-</span><small>석</small></strong></li>
+            <li class="stat-inactive"><span>사용 중지</span><strong><span id="stat-inactive">-</span><small>석</small></strong></li>
         </ul>
 
-        <ul class="seat-legend">
-            <li><span class="seat seat-available"></span>빈 자리</li>
-            <li><span class="seat seat-in-use"></span>사용 중</li>
-            <li><span class="seat seat-inactive"></span>사용 중지</li>
-        </ul>
+        <section class="admin-card card">
+            <div class="admin-card-head">
+                <h2 class="section-title">좌석 배치도 <span class="section-sub">· 보기 전용</span></h2>
+                <ul class="seat-legend is-admin">
+                    <li><span class="seat seat-available"></span>빈 자리</li>
+                    <li><span class="seat seat-in-use"></span>사용 중</li>
+                    <li><span class="seat seat-inactive"></span>사용 중지</li>
+                </ul>
+            </div>
+            <!-- 관리자 배치도는 보기 전용이라 button이 아닌 span 사용 -->
+            <div class="seat-map-wrap">
+                <div class="seat-map" id="seat-map" data-mode="admin"></div>
+            </div>
+        </section>
 
-        <!-- 관리자 배치도는 보기 전용이라 button이 아닌 span 사용 -->
-        <div class="seat-map-wrap">
-            <div class="seat-map" id="seat-map" data-mode="admin"></div>
-        </div>
-
-        <h2 class="section-title">이용 중인 좌석</h2>
-
+        <h2 class="section-title">이용 중인 좌석 <span class="section-count" id="usage-count"></span></h2>
         <div class="table-wrap">
             <table class="table">
                 <caption class="blind">이용 중인 좌석 목록</caption>
@@ -63,22 +67,22 @@
                         <th scope="col">시작</th>
                         <th scope="col">종료 예정</th>
                         <th scope="col">연장</th>
-                        <th scope="col">관리</th>
+                        <th scope="col" class="is-right">관리</th>
                     </tr>
                 </thead>
                 <tbody id="usage-list"></tbody>
             </table>
         </div>
 
-        <!-- 이용 중인 좌석 한 줄. status.js가 복제해서 채운다 -->
+        <!-- 이용 중인 좌석 한 줄. admin-status.js가 복제해서 채운다 -->
         <template id="usage-template">
             <tr>
-                <td data-label="좌석" class="usage-seat"></td>
+                <td data-label="좌석" class="usage-seat is-strong"></td>
                 <td data-label="회원" class="usage-member"></td>
                 <td data-label="시작" class="usage-start"></td>
-                <td data-label="종료 예정" class="usage-end"></td>
+                <td data-label="종료 예정"><span class="usage-end"></span> <span class="usage-soon"></span></td>
                 <td data-label="연장" class="usage-extend"></td>
-                <td data-label="관리"><button class="btn btn-danger btn-small" type="button">강제 반납</button></td>
+                <td data-label="관리" class="is-right"><button class="btn btn-danger btn-small" type="button">강제 반납</button></td>
             </tr>
         </template>
     </main>

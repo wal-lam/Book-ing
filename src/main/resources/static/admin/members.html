@@ -10,7 +10,7 @@
 <body>
     <header class="header is-admin">
         <div class="header-inner">
-            <a class="header-logo" href="/admin/status.html">Book-ing<span class="header-admin-mark">관리자</span></a>
+            <a class="header-logo" href="/admin/status.html">Book<span class="header-logo-dash">-</span>ing<span class="header-admin-mark">관리자</span></a>
             <nav class="header-nav" aria-label="관리자 메뉴">
                 <a href="/admin/status.html">실시간 현황</a>
                 <a href="/admin/rooms.html">열람실·좌석 관리</a>
@@ -25,6 +25,7 @@
 
     <main class="container">
         <h1 class="page-title">회원 관리</h1>
+        <p class="page-desc">이용 정지된 회원은 정지 기간 동안 좌석을 배정받거나 연장할 수 없어요.</p>
 
         <div class="table-wrap">
             <table class="table">
@@ -36,7 +37,7 @@
                         <th scope="col">이메일</th>
                         <th scope="col">가입일</th>
                         <th scope="col">상태</th>
-                        <th scope="col">관리</th>
+                        <th scope="col" class="is-right">관리</th>
                     </tr>
                 </thead>
                 <tbody id="member-list"></tbody>
@@ -46,12 +47,12 @@
         <!-- 회원 한 줄. admin-members.js가 복제해서 채운다 -->
         <template id="member-template">
             <tr>
-                <td data-label="아이디" class="member-login-id"></td>
+                <td data-label="아이디" class="member-login-id is-strong"></td>
                 <td data-label="이름" class="member-name"></td>
                 <td data-label="이메일" class="member-email"></td>
                 <td data-label="가입일" class="member-created"></td>
                 <td data-label="상태"><span class="badge member-status"></span></td>
-                <td data-label="관리" class="member-manage"></td>
+                <td data-label="관리" class="member-manage is-right"></td>
             </tr>
         </template>
     </main>
@@ -62,7 +63,7 @@
             <h2 class="dialog-title">이용 정지</h2>
             <p class="dialog-desc"><span id="suspend-member"></span> 회원의 정지 기간을 선택하세요. 정지 기간에는 좌석 배정과 연장을 할 수 없습니다.</p>
 
-            <fieldset class="option-group">
+            <fieldset class="option-group is-danger">
                 <legend class="blind">정지 기간</legend>
                 <label>
                     <input type="radio" name="days" value="1" checked>
@@ -84,7 +85,7 @@
 
             <div class="dialog-actions">
                 <button class="btn btn-outline" type="button" id="suspend-cancel">취소</button>
-                <button class="btn btn-danger" type="submit">정지</button>
+                <button class="btn btn-danger-solid" type="submit">정지하기</button>
             </div>
         </form>
     </dialog>
