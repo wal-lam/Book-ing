@@ -55,6 +55,34 @@
                 <td data-label="관리" class="member-manage is-right"></td>
             </tr>
         </template>
+
+        <h2 class="section-title">최근 조치 기록 <span class="section-sub">· 최근 50건</span></h2>
+        <div class="table-wrap">
+            <table class="table">
+                <caption class="blind">관리자 조치 기록</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">처리 시각</th>
+                        <th scope="col">조치</th>
+                        <th scope="col">대상</th>
+                        <th scope="col">사유</th>
+                        <th scope="col">처리자</th>
+                    </tr>
+                </thead>
+                <tbody id="action-list"></tbody>
+            </table>
+        </div>
+
+        <!-- 조치 기록 한 줄. admin-members.js가 복제해서 채운다 -->
+        <template id="action-template">
+            <tr>
+                <td data-label="처리 시각" class="action-time"></td>
+                <td data-label="조치"><span class="badge action-type"></span></td>
+                <td data-label="대상" class="action-target is-strong"></td>
+                <td data-label="사유" class="action-reason"></td>
+                <td data-label="처리자" class="action-admin"></td>
+            </tr>
+        </template>
     </main>
 
     <!-- 이용 정지 팝업: 확인하려면 dialog 태그에 open 속성을 잠시 추가 -->
@@ -83,9 +111,32 @@
                 </label>
             </fieldset>
 
+            <div class="form-group">
+                <label class="form-label" for="suspend-reason">사유</label>
+                <input class="form-input" type="text" id="suspend-reason" maxlength="200" required placeholder="예: 반복적인 자리 맡기">
+            </div>
+
             <div class="dialog-actions">
                 <button class="btn btn-outline" type="button" id="suspend-cancel">취소</button>
                 <button class="btn btn-danger-solid" type="submit">정지하기</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- 정지 해제 팝업: 해제도 사유를 남긴다 -->
+    <dialog class="dialog" id="release-dialog">
+        <form id="release-form" method="dialog">
+            <h2 class="dialog-title">정지 해제</h2>
+            <p class="dialog-desc"><strong id="release-member"></strong> 회원의 이용 정지를 해제합니다.</p>
+
+            <div class="form-group">
+                <label class="form-label" for="release-reason">사유</label>
+                <input class="form-input" type="text" id="release-reason" maxlength="200" required placeholder="예: 이의 신청 확인">
+            </div>
+
+            <div class="dialog-actions">
+                <button class="btn btn-outline" type="button" id="release-cancel">취소</button>
+                <button class="btn btn-primary" type="submit">해제하기</button>
             </div>
         </form>
     </dialog>

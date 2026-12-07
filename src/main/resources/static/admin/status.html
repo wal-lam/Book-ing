@@ -87,6 +87,24 @@
         </template>
     </main>
 
+    <!-- 강제 반납 팝업: 사유를 반드시 입력받는다 -->
+    <dialog class="dialog" id="force-dialog">
+        <form id="force-form" method="dialog">
+            <h2 class="dialog-title">강제 반납</h2>
+            <p class="dialog-desc"><strong id="force-target"></strong> 이용을 강제 반납합니다. 처리 사유는 회원 관리 화면의 조치 기록에 남습니다.</p>
+
+            <div class="form-group">
+                <label class="form-label" for="force-reason">사유</label>
+                <input class="form-input" type="text" id="force-reason" maxlength="200" required placeholder="예: 장시간 자리 비움">
+            </div>
+
+            <div class="dialog-actions">
+                <button class="btn btn-outline" type="button" id="force-cancel">취소</button>
+                <button class="btn btn-danger-solid" type="submit">강제 반납</button>
+            </div>
+        </form>
+    </dialog>
+
     <script src="/js/common.js"></script>
     <script src="/js/header.js"></script>
     <script src="/js/admin-status.js"></script>

@@ -2,6 +2,11 @@ const roomSelect = document.getElementById('room-select');
 const seatMap = document.getElementById('seat-map');
 const usageList = document.getElementById('usage-list');
 const usageTemplate = document.getElementById('usage-template');
+const forceDialog = document.getElementById('force-dialog');
+const forceForm = document.getElementById('force-form');
+
+// 강제 반납 팝업을 연 이용 기록 id
+let forceUsageId = null;
 
 // 셀렉트 상자에 열람실 목록을 채운 뒤 첫 번째 열람실 현황을 불러온다
 async function loadRooms() {
@@ -106,6 +111,7 @@ function renderUsages(usages) {
         const button = row.querySelector('button');
         button.dataset.usageId = usage.id;
         button.dataset.seatNo = usage.seatNo;
+        button.dataset.memberName = usage.memberName;
         usageList.appendChild(row);
     });
 }
@@ -116,26 +122,44 @@ function formatTime(dateTime) {
 }
 
 // 표는 10초마다 새로 그려지므로 tbody 한 곳에서 클릭을 받는다
-usageList.addEventListener('click', async (e) => {
+usageList.addEventListener('click', (e) => {
     const button = e.target.closest('button');
     if (!button) {
         return;
     }
-    if (!confirm(button.dataset.seatNo + ' 좌석을 강제 반납할까요?')) {
-        return;
-    }
 
-    const res = await fetch('/api/admin/usages/' + button.dataset.usageId + '/force-return', {
+    forceUsageId = button.dataset.usageId;
+    forceForm.reset();
+    document.getElementById('force-target').textContent = button.dataset.seatNo + ' 좌석 ' + button.dataset.memberName;
+    forceDialog.showModal();
+});
+
+document.getElementById('force-cancel').addEventListener('click', () => {
+    forceDialog.close();
+});
+
+forceForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const res = await fetch('/api/admin/usages/' + forceUsageId + '/force-return', {
         method: 'POST',
-        headers: { 'X-XSRF-TOKEN': getCsrfToken() }
+        headers: {
+            'Content-Type': 'application/json',
+            'X-XSRF-TOKEN': getCsrfToken()
+        },
+        body: JSON.stringify({ reason: document.getElementById('force-reason').value.trim() })
     });
 
     if (res.ok) {
+        forceDialog.close();
         alert('강제 반납되었습니다.');
     } else {
-        // 그사이 이용자가 직접 반납했거나 자동 반납된 경우
+        // 그사이 이용자가 직접 반납했거나 자동 반납된 경우 등
         const error = await res.json().catch(() => ({}));
         alert(error.message || '강제 반납하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+        if (res.status !== 400) {
+            forceDialog.close();
+        }
     }
     loadStatus();
 });

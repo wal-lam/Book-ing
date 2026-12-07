@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.readingroom.mapper.AdminActionMapper">
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO admin_action (admin_id, action_type, member_id, usage_id, suspend_days, reason, created_at)
+        VALUES (#{adminId}, #{actionType}, #{memberId}, #{usageId}, #{suspendDays}, #{reason}, #{createdAt})
+    </insert>
+
+    <!-- 최근 50건. 처리자와 대상은 같은 member 테이블이라 별칭(ad, m)을 다르게 두 번 JOIN한다.
+         정지/해제 기록은 usage_id가 없으므로 좌석 쪽은 LEFT JOIN -->
+    <select id="findRecent" resultType="com.readingroom.dto.AdminActionResponse">
+        SELECT a.id, a.action_type, a.suspend_days, a.reason, a.created_at,
+               ad.name AS admin_name,
+               m.name AS member_name, m.login_id AS member_login_id,
+               r.name AS room_name, s.seat_no
+        FROM admin_action a
+        JOIN member ad ON ad.id = a.admin_id
+        JOIN member m ON m.id = a.member_id
+        LEFT JOIN seat_usage u ON u.id = a.usage_id
+        LEFT JOIN seat s ON s.id = u.seat_id
+        LEFT JOIN reading_room r ON r.id = s.room_id
+        ORDER BY a.id DESC
+        LIMIT 50
+    </select>
+
+</mapper>

@@ -1,4 +1,5 @@
 -- 자식 테이블부터 삭제 (외래키 때문에 순서 중요)
+DROP TABLE IF EXISTS admin_action;
 DROP TABLE IF EXISTS seat_usage;
 DROP TABLE IF EXISTS seat;
 DROP TABLE IF EXISTS reading_room;
@@ -47,4 +48,19 @@ CREATE TABLE seat_usage (
     FOREIGN KEY (seat_id)   REFERENCES seat(id),
     FOREIGN KEY (member_id) REFERENCES member(id),
     INDEX idx_usage_status_end (status, end_at)
+);
+
+-- 관리자 조치 기록 (강제 반납, 이용 정지, 정지 해제). 누가, 누구에게, 왜 했는지 남긴다
+CREATE TABLE admin_action (
+    id            BIGINT AUTO_INCREMENT PRIMARY KEY,
+    admin_id      BIGINT       NOT NULL,   -- 처리한 관리자
+    action_type   VARCHAR(20)  NOT NULL,   -- FORCE_RETURN / SUSPEND / UNSUSPEND
+    member_id     BIGINT       NOT NULL,   -- 대상 회원
+    usage_id      BIGINT       NULL,       -- 강제 반납일 때 대상 이용 기록
+    suspend_days  INT          NULL,       -- 이용 정지일 때 정지 일수
+    reason        VARCHAR(200) NOT NULL,
+    created_at    DATETIME     NOT NULL,
+    FOREIGN KEY (admin_id)  REFERENCES member(id),
+    FOREIGN KEY (member_id) REFERENCES member(id),
+    FOREIGN KEY (usage_id)  REFERENCES seat_usage(id)
 );

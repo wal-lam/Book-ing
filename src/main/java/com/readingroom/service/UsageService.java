@@ -8,6 +8,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.readingroom.domain.AdminAction;
 import com.readingroom.domain.Member;
 import com.readingroom.domain.ReadingRoom;
 import com.readingroom.domain.Seat;
@@ -16,6 +17,7 @@ import com.readingroom.dto.AssignResponse;
 import com.readingroom.dto.CurrentUsageResponse;
 import com.readingroom.dto.UsageHistoryResponse;
 import com.readingroom.exception.BusinessException;
+import com.readingroom.mapper.AdminActionMapper;
 import com.readingroom.mapper.MemberMapper;
 import com.readingroom.mapper.RoomMapper;
 import com.readingroom.mapper.SeatMapper;
@@ -31,6 +33,7 @@ public class UsageService {
     private final SeatMapper seatMapper;
     private final RoomMapper roomMapper;
     private final UsageMapper usageMapper;
+    private final AdminActionMapper adminActionMapper;
 
     @Transactional
     public AssignResponse assign(Long memberId, Long seatId, int hours) {
@@ -152,9 +155,10 @@ public class UsageService {
         usageMapper.updateToReturned(usage);
     }
 
-    // 관리자 강제 반납. 회원 본인 확인 없이 이용 중인지만 본다
+    // 관리자 강제 반납. 회원 본인 확인 없이 이용 중인지만 본다.
+    // 반납 처리와 조치 기록 저장을 한 트랜잭션으로 묶어, 둘 중 하나만 반영되는 일이 없게 한다
     @Transactional
-    public void forceReturn(Long usageId) {
+    public void forceReturn(Long adminId, Long usageId, String reason) {
         SeatUsage usage = usageMapper.findByIdForUpdate(usageId);
         if (usage == null) {
             throw new BusinessException(HttpStatus.NOT_FOUND, "USAGE_NOT_FOUND", "이용 기록을 찾을 수 없습니다.");
@@ -163,9 +167,19 @@ public class UsageService {
             throw new BusinessException(HttpStatus.CONFLICT, "USAGE_ENDED", "이미 종료된 이용입니다.");
         }
 
+        LocalDateTime now = LocalDateTime.now().withNano(0);
         usage.setStatus("FORCE_RETURNED");
-        usage.setReturnedAt(LocalDateTime.now().withNano(0));
+        usage.setReturnedAt(now);
         usageMapper.updateToReturned(usage);
+
+        AdminAction action = new AdminAction();
+        action.setAdminId(adminId);
+        action.setActionType("FORCE_RETURN");
+        action.setMemberId(usage.getMemberId());
+        action.setUsageId(usage.getId());
+        action.setReason(reason.trim());
+        action.setCreatedAt(now);
+        adminActionMapper.insert(action);
     }
 
     public List<UsageHistoryResponse> getHistory(Long memberId) {
