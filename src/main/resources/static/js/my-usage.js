@@ -145,6 +145,8 @@ extendBtn.addEventListener('click', async () => {
     if (res.ok) {
         current = await res.json();
         renderUsage();
+        // 연장으로 종료 시각이 바뀌었으니 종료 임박 배너도 바로 다시 계산한다 (header.js)
+        checkEndAlerts();
         alert('종료 예정 시각이 ' + formatKoreanTime(new Date(current.endAt)) + '(으)로 연장되었습니다.');
     } else {
         const error = await res.json().catch(() => ({}));
@@ -180,6 +182,7 @@ returnDialog.addEventListener('close', async () => {
     loadCurrent();
     loadSideRooms();
     loadSideHistory();
+    checkEndAlerts();
 });
 
 // 오른쪽: 열람실 현황

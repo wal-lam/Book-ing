@@ -137,6 +137,25 @@ body {
     font-weight: 500;
 }
 
+// 종료 임박 알림 배너 (header.js가 본문 맨 위에 만든다)
+.end-alert {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-bottom: 24px;
+    padding: 12px 16px 12px 20px;
+    font-weight: 600;
+    color: $color-warning-text;
+    background: $color-warning-soft;
+    border-radius: $radius-field;
+}
+
+.end-alert-text {
+    flex: 1;
+    min-width: 200px;
+}
+
 // 본문
 .container {
     max-width: 1080px;

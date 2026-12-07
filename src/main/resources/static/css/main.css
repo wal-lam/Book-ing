@@ -164,6 +164,24 @@ body {
   font-weight: 500;
 }
 
+.end-alert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 24px;
+  padding: 12px 16px 12px 20px;
+  font-weight: 600;
+  color: #6e4b12;
+  background: #fcebd2;
+  border-radius: 16px;
+}
+
+.end-alert-text {
+  flex: 1;
+  min-width: 200px;
+}
+
 .container {
   max-width: 1080px;
   margin: 0 auto;
