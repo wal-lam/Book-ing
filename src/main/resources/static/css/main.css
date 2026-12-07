@@ -1713,3 +1713,67 @@ a.side-row:hover {
     border: none;
   }
 }
+
+.stats-date {
+  width: auto;
+  height: 44px;
+  padding: 0 14px;
+}
+
+.stats-basis {
+  max-width: 320px;
+}
+.stats-basis span {
+  height: 44px;
+}
+
+.stats-desc {
+  margin: 0 0 4px;
+}
+
+.stats-period {
+  margin-bottom: 16px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #5e6976;
+}
+
+.stats-title {
+  margin: 0 0 16px;
+}
+
+.stats-bar {
+  display: grid;
+  grid-template-columns: 96px 1fr 64px;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 0;
+  font-size: 14px;
+}
+
+.stats-bar-label {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stats-bar-track {
+  height: 14px;
+  background: #f5f7f8;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.stats-bar-fill {
+  display: block;
+  height: 100%;
+  background: #449a81;
+  border-radius: 999px;
+}
+
+.stats-bar-value {
+  font-weight: 700;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

@@ -276,3 +276,71 @@
         border: none;
     }
 }
+
+// 이용 통계
+.stats-date {
+    width: auto;
+    height: 44px;
+    padding: 0 14px;
+}
+
+// 이용 시간 / 이용 건수 전환
+.stats-basis {
+    max-width: 320px;
+
+    span {
+        height: 44px;
+    }
+}
+
+.stats-desc {
+    margin: 0 0 4px;
+}
+
+.stats-period {
+    margin-bottom: 16px;
+    font-size: 14px;
+    font-weight: 700;
+    color: $color-text-sub;
+}
+
+.stats-title {
+    margin: 0 0 16px;
+}
+
+// 막대 한 줄: 이름 | 막대 | 값
+.stats-bar {
+    display: grid;
+    grid-template-columns: 96px 1fr 64px;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 0;
+    font-size: 14px;
+}
+
+.stats-bar-label {
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.stats-bar-track {
+    height: 14px;
+    background: $color-surface-sub;
+    border-radius: $radius-pill;
+    overflow: hidden;
+}
+
+.stats-bar-fill {
+    display: block;
+    height: 100%;
+    background: $color-accent;
+    border-radius: $radius-pill;
+}
+
+.stats-bar-value {
+    font-weight: 700;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}

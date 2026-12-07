@@ -4,10 +4,12 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 
 import com.readingroom.domain.SeatUsage;
 import com.readingroom.dto.CurrentUsageResponse;
 import com.readingroom.dto.InUseUsageResponse;
+import com.readingroom.dto.StatsUsageRow;
 import com.readingroom.dto.UsageHistoryResponse;
 
 @Mapper
@@ -32,4 +34,7 @@ public interface UsageMapper {
     List<UsageHistoryResponse> findHistoryByMemberId(Long memberId);
 
     List<InUseUsageResponse> findInUseByRoomId(Long roomId);
+
+    // 값이 두 개라 XML에서 쓸 이름을 @Param으로 붙인다
+    List<StatsUsageRow> findForStats(@Param("start") LocalDateTime start, @Param("end") LocalDateTime end);
 }

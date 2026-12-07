@@ -106,4 +106,16 @@
         ORDER BY s.pos_y, s.pos_x
     </select>
 
+    <!-- 이용 통계: 기간과 조금이라도 겹치는 이용 기록. 이용 중(returned_at 없음)이면 종료 예정 시각으로 비교한다 -->
+    <select id="findForStats" resultType="com.readingroom.dto.StatsUsageRow">
+        SELECT s.room_id,
+               u.start_at,
+               u.end_at,
+               u.returned_at
+        FROM seat_usage u
+        JOIN seat s ON s.id = u.seat_id
+        WHERE u.start_at &lt; #{end}
+          AND COALESCE(u.returned_at, u.end_at) &gt; #{start}
+    </select>
+
 </mapper>

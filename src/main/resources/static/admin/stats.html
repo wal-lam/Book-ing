@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이용 통계 | Book-ing 관리자</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+    <header class="header is-admin">
+        <div class="header-inner">
+            <a class="header-logo" href="/admin/status.html">Book<span class="header-logo-dash">-</span>ing<span class="header-admin-mark">관리자</span></a>
+            <nav class="header-nav" aria-label="관리자 메뉴">
+                <a href="/admin/status.html">실시간 현황</a>
+                <a href="/admin/rooms.html">열람실·좌석 관리</a>
+                <a href="/admin/members.html">회원 관리</a>
+                <a href="/admin/stats.html" aria-current="page">이용 통계</a>
+            </nav>
+            <div class="header-user">
+                <span id="header-name"></span>
+                <button class="btn btn-outline btn-small" type="button" id="logout-btn">로그아웃</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1 class="page-title">이용 통계</h1>
+
+        <!-- 기간: 버튼을 누르면 날짜 칸이 채워지고 바로 조회한다. 날짜를 직접 고른 뒤 조회해도 된다 -->
+        <form class="admin-toolbar" id="period-form">
+            <button class="btn btn-outline btn-small" type="button" data-days="1">오늘</button>
+            <button class="btn btn-outline btn-small" type="button" data-days="7">최근 7일</button>
+            <button class="btn btn-outline btn-small" type="button" data-days="30">최근 30일</button>
+            <label class="blind" for="stats-from">시작일</label>
+            <input class="form-input stats-date" type="date" id="stats-from" required>
+            <span>~</span>
+            <label class="blind" for="stats-to">종료일</label>
+            <input class="form-input stats-date" type="date" id="stats-to" required>
+            <button class="btn btn-primary btn-small" type="submit">조회</button>
+        </form>
+
+        <fieldset class="option-group stats-basis">
+            <legend class="blind">계산 기준</legend>
+            <label>
+                <input type="radio" name="basis" value="time" checked>
+                <span>이용 시간</span>
+            </label>
+            <label>
+                <input type="radio" name="basis" value="count">
+                <span>이용 건수</span>
+            </label>
+        </fieldset>
+        <p class="form-hint stats-desc" id="basis-desc"></p>
+        <p class="stats-period" id="stats-period"></p>
+
+        <section class="admin-card card">
+            <h2 class="section-title stats-title">시간대별</h2>
+            <ul class="stats-bars" id="hour-bars"></ul>
+        </section>
+
+        <section class="admin-card card">
+            <h2 class="section-title stats-title">열람실별</h2>
+            <ul class="stats-bars" id="room-bars"></ul>
+        </section>
+
+        <!-- 막대 한 줄. admin-stats.js가 복제해서 채운다 -->
+        <template id="bar-template">
+            <li class="stats-bar">
+                <span class="stats-bar-label"></span>
+                <span class="stats-bar-track"><span class="stats-bar-fill"></span></span>
+                <span class="stats-bar-value"></span>
+            </li>
+        </template>
+    </main>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/header.js"></script>
+    <script src="/js/admin-stats.js"></script>
+</body>
+</html>
