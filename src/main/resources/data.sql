@@ -1,7 +1,9 @@
 -- 개발용 기본 데이터: 열람실 3개, 좌석 130개
--- schema.sql을 실행한 뒤 실행한다. 다시 실행하면 이용 기록과 좌석, 열람실이 모두 지워지고 처음 상태로 돌아간다.
+-- schema.sql을 실행한 뒤 실행한다. 다시 실행하면 조치 기록, 이용 기록과 좌석, 열람실이 모두 지워지고 처음 상태로 돌아간다.
 -- 회원(member)은 지우지 않는다.
 
+-- 외래키 때문에 자식 테이블부터 지운다 (admin_action이 seat_usage를 참조)
+DELETE FROM admin_action;
 DELETE FROM seat_usage;
 DELETE FROM seat;
 DELETE FROM reading_room;
