@@ -88,11 +88,11 @@ function findAlerts(usage) {
             key: usage.id + '-END10-' + usage.endAt,
             message: '이용 종료까지 ' + Math.ceil(remainMin) + '분 남았어요. ' + formatKoreanTime(endAt) + '에 자동으로 반납됩니다.'
         });
-    } else if (remainMin > 0 && remainMin <= 30 && usage.extendCount < 2 && endAt < closeAt) {
-        // 연장할 수 있을 때만 (횟수가 남았고, 운영 종료 시각까지 쓰는 중이 아닐 때)
+    } else if (remainMin > 0 && remainMin <= 30) {
+        // 이용 정지, 좌석 사용 중지면 연장이 안 되므로 연장 안내는 하지 않는다
         items.push({
             key: usage.id + '-END30-' + usage.endAt,
-            message: '이용 종료까지 ' + Math.ceil(remainMin) + '분 남았어요. 내 이용 현황에서 2시간 연장할 수 있어요.'
+            message: '이용 종료까지 ' + Math.ceil(remainMin) + '분 남았어요.'
         });
     }
 
