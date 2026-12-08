@@ -1,0 +1,10 @@
+# 배포 서버용 설정. 비밀번호는 여기에 적지 않고 서버의 환경 변수 DB_PASSWORD로 넣는다
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/booking?serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+    username: booking_user
+    password: ${DB_PASSWORD}
+
+server:
+  # Nginx가 붙여 주는 X-Forwarded-Proto 헤더를 보고 HTTPS 요청인지 판단한다 (쿠키 secure 설정 등)
+  forward-headers-strategy: native

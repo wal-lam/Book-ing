@@ -1,5 +1,6 @@
 spring:
   profiles:
+    # 개발 PC 기본값. 배포 서버에서는 환경 변수 SPRING_PROFILES_ACTIVE=prod로 바꿔 실행한다
     active: local
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
